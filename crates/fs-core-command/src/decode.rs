@@ -4,7 +4,7 @@
 
 use fs_core_value::{CheckedName, CommandWord, KIND_NAME_MAX, KindName, ModuleName, ProgramName};
 
-use crate::codec::{NAME_MAX, Reader};
+use crate::fields::{FieldReader, NAME_MAX};
 use crate::{
     Command, CommandError, DOMAIN_TAG, FrontendName, MAX_PARAMS, MAX_VALUE, Mode, ParamName,
     Target, WORKFLOW_NAME_MAX, WorkflowName,
@@ -14,7 +14,7 @@ fn bad<T, E>(result: Result<T, E>) -> Result<T, CommandError> {
     result.map_err(|_| CommandError::BadName)
 }
 
-fn target(r: &mut Reader<'_>) -> Result<Target, CommandError> {
+fn target(r: &mut FieldReader<'_>) -> Result<Target, CommandError> {
     Ok(match r.byte()? {
         0 => Target::Word {
             module: bad(ModuleName::parse(r.text(NAME_MAX)?))?,
@@ -49,8 +49,8 @@ fn target(r: &mut Reader<'_>) -> Result<Target, CommandError> {
 /// unknown mode or tag, a bad presence byte, a bad name or id, unsorted or repeated parameters, a bound breached, and
 /// trailing bytes.
 pub fn decode(bytes: &[u8]) -> Result<Command, CommandError> {
-    let mut r = Reader(bytes);
-    r.tag(DOMAIN_TAG)?;
+    let mut r = FieldReader::new(bytes);
+    r.tag(crate::VERSION, DOMAIN_TAG)?;
     let mode = match r.byte()? {
         0 => Mode::Act,
         1 => Mode::Render,

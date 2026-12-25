@@ -17,7 +17,4 @@
 - [ ] `fs-core-module`: drops its own `WorkflowName` wrapper and uses `ModuleName` of `fs-core-value`.
 - [ ] `fs-core-value`: keep a row of `BasicType` against the kernel schema until the schema moves (the word table is written by hand).
 
-- [ ] `fs-core-command`: the answer of a call (`CommandAnswer`, `Refusal`, `RefusalCode`, `WindowState`, `fs-command-answer/1`) and the names `FormatName` and `DoorCode` stay in `fs-core-contract` (a call shape, not a command); they use `CommandError` from here and a small reader of their own. Decide at the next breaking release of the contract whether the answer moves to its own crate.
-- [ ] `fs-core-command`: `CommandError` still holds the reasons the answer of a call shares (`DetailTooLong`, the unknown answer tag); split it when the answer leaves the contract.
-
 Prepared with the help of an AI assistant (Claude).

@@ -9,6 +9,8 @@
 //!   [`CommandError::BadName`]. The generic names (module, word, kind, program) and [`fs_core_value::ObjectId`] are in
 //!   `fs-core-value`.
 //! * [`encode`], [`decode`], [`CommandError`] - the canonical bytes.
+//! * [`FieldReader`], [`write_field`] - the length-prefixed fields themselves, public so another canonical form on the same
+//!   layout reads and writes them with this one code and the same reasons.
 //!
 //! Layout: a version byte `1`, the domain tag as a length-prefixed field, the mode byte (0 act, 1 render), the target
 //! tag byte (0 word, 1 object, 2 program, 3 workflow) and the target fields, each text field behind a four-byte big-endian
@@ -26,10 +28,10 @@
 #![deny(missing_docs)]
 #![warn(clippy::pedantic)]
 
-mod codec;
 mod decode;
 mod encode;
 mod error;
+mod fields;
 mod model;
 mod names;
 mod workflow_name;
@@ -37,6 +39,7 @@ mod workflow_name;
 pub use decode::decode;
 pub use encode::encode;
 pub use error::CommandError;
+pub use fields::{FieldReader, write_field};
 pub use model::{Command, Mode, Target};
 pub use names::{FrontendName, ParamName};
 pub use workflow_name::{WORKFLOW_NAME_MAX, WORKFLOW_SEGMENTS_MAX, WorkflowName};

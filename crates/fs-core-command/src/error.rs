@@ -1,10 +1,11 @@
-//! Why a command is refused (the answer of a call shares the reasons).
+//! Why a command, or a field of the shared layout, is refused.
 //!
 //! Pattern: Value Object - a closed list of reasons.
 
 use std::fmt;
 
-/// Why a command or an answer is refused when it is built, written or read.
+/// Why a command is refused when it is built, written or read. The reasons of the length-prefixed fields
+/// ([`FieldReader`](crate::FieldReader), [`write_field`](crate::write_field)) are defined here once and shared.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum CommandError {
     /// More than 32 parameters.
@@ -15,8 +16,6 @@ pub enum CommandError {
     ParamValueTooLong,
     /// The canonical target text is longer than 2 KiB.
     TargetTooLong,
-    /// A detail text of an answer is longer than 1 KiB (the answer of a call shares this error).
-    DetailTooLong,
     /// A name is not a checked name of its type.
     BadName,
     /// An object id is not a UUID of version 7.
@@ -33,7 +32,7 @@ pub enum CommandError {
     NotText,
     /// The mode byte is neither act nor render.
     UnknownMode,
-    /// A target tag is unknown (the answer of a call shares this reason).
+    /// A target tag is unknown.
     UnknownTag,
     /// A presence byte is neither 0 nor 1, or it disagrees with its field.
     BadPresence,
@@ -50,7 +49,6 @@ impl fmt::Display for CommandError {
             Self::DuplicateParam => "a parameter is given twice",
             Self::ParamValueTooLong => "a parameter value is too long",
             Self::TargetTooLong => "the target text is too long",
-            Self::DetailTooLong => "a detail text is too long",
             Self::BadName => "a name is not valid",
             Self::BadObjectId => "an object id is not valid",
             Self::WrongVersion => "wrong version",
