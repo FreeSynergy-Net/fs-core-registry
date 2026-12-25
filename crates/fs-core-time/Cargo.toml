@@ -1,0 +1,11 @@
+[package]
+name = "fs-core-time"
+description = "The instant of the core: Utc, milliseconds since 1970-01-01T00:00:00Z, compared and sorted as numbers, with its canonical text. Layer 0, no dependency"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = ["freesynergy"]
+
+[dependencies]

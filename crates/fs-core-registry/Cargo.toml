@@ -1,0 +1,12 @@
+[package]
+name = "fs-core-registry"
+description = "The ONE registry pattern of the FreeSynergy core: key -> object behind one trait (Keyed, Registry), the kind graph (Graph, Bounds), a list revision, an entry log, the write rule as data of the list, and the live view of an owner's object (LiveView, ViewSet). Layer 0: std only"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = ["freesynergy"]
+
+# A leaf by rule: nothing may be added here.
+[dependencies]

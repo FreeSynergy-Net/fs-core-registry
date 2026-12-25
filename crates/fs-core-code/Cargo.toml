@@ -1,0 +1,11 @@
+[package]
+name = "fs-core-code"
+description = "What went wrong, as a stable code with typed parameters (Coded, ErrorCode, Param, Code, message_key): never a sentence. Layer 0, no dependency"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = ["freesynergy"]
+
+[dependencies]
