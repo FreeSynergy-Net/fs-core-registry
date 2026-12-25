@@ -17,6 +17,9 @@ pub enum RefusalCode {
     /// The word registry does not know the word: `word-unknown`.
     WordUnknown,
     /// The door refused, with its own code.
+    ///
+    /// This is only text: a module's answer can carry any [`CodeWord`] too. A reader takes it as the door's refusal only when the
+    /// answer came over the door's own channel.
     Door(CodeWord),
 }
 
