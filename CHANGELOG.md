@@ -2,7 +2,7 @@
 
 Version = tag.
 
-## Unreleased
+## 0.1.0
 
 - `fs-core-command`: `FieldReader` and `write_field` are public: the one reading and writing of length-prefixed fields, so another canonical form on the same layout uses this code and these reasons instead of a copy. `FieldReader::tag` takes the version byte as an argument. `CommandError::DetailTooLong` is gone (only the answer of a call had it; it moves to the answer's own error in its crate). Every other reason, every message and the bytes of `fs-command/1` are unchanged. Rows FR-1 to FR-6.
 - `fs-core-command`: the command as a pure value on `fs-core-value`: `Command`, `Mode`, `Target` (word, object, program, workflow), the names `FrontendName`, `ParamName`, `WorkflowName` (dotted, 1 to 8 kebab segments, at most 128 bytes) and the canonical bytes `fs-command/1` (`encode`, `decode`, `CommandError`). The bytes are byte-identical to the shape they replace (the golden vectors are unchanged). Rows CM-1 to CM-13, CR-1 to CR-10, WN-1 to WN-4. No foreign crate. The older shape lives in `fs-core-contract`; its consumers switch in their own wave, no re-export of the old path.
