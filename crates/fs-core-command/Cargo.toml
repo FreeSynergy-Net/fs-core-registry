@@ -1,0 +1,15 @@
+[package]
+name = "fs-core-command"
+description = "The command of the core as a pure value: mode, target (word, object, program, workflow) and sorted text parameters, the names FrontendName, ParamName and WorkflowName, and the canonical bytes fs-command/1 (encode and decode only)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = ["freesynergy"]
+
+[dependencies]
+fs-core-value = { version = "0.1.0", registry = "freesynergy", path = "../fs-core-value" }
+
+[lints.rust]
+unsafe_code = "forbid"

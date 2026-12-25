@@ -1,0 +1,57 @@
+//! `fs-core-command`: the one command as a pure value, and its canonical bytes `fs-command/1`.
+//!
+//! Every notation (command line, markdown link, html element, program file) gives the same [`Command`]: a [`Mode`], a
+//! [`Target`] and a list of named text parameters, sorted by name. The bytes defined here are the one form the notations
+//! are compared by; a notation never adds meaning to them.
+//!
+//! * [`Command`], [`Mode`], [`Target`] - the command; `Command::new` is the only way in and holds every bound.
+//! * [`FrontendName`], [`ParamName`], [`WorkflowName`] - the names only a command carries, refused with
+//!   [`CommandError::BadName`]. The generic names (module, word, kind, program) and [`fs_core_value::ObjectId`] are in
+//!   `fs-core-value`.
+//! * [`encode`], [`decode`], [`CommandError`] - the canonical bytes.
+//!
+//! Layout: a version byte `1`, the domain tag as a length-prefixed field, the mode byte (0 act, 1 render), the target
+//! tag byte (0 word, 1 object, 2 program, 3 workflow) and the target fields, each text field behind a four-byte big-endian
+//! length. An object id is its 16 raw bytes; an absent frontend is a presence byte 0 and a zero-length field. Then the
+//! parameter count (two bytes, big-endian) and each name and value as length-prefixed fields, names strictly ascending.
+//!
+//! Decoding is strict: a wrong version or tag, a truncation at any point, trailing bytes, unsorted or repeated
+//! parameters, an unknown tag, a breached bound and a bad name are all refused.
+//!
+//! No wire schema, no clock, no storage, no serde. Layer 2: depends on `fs-core-value` only.
+//!
+//! Pattern: Value Object - a command is plain data with one canonical form; Builder - `Command::new` is the only way in
+//! and holds every bound.
+
+#![deny(missing_docs)]
+#![warn(clippy::pedantic)]
+
+mod codec;
+mod decode;
+mod encode;
+mod error;
+mod model;
+mod names;
+mod workflow_name;
+
+pub use decode::decode;
+pub use encode::encode;
+pub use error::CommandError;
+pub use model::{Command, Mode, Target};
+pub use names::{FrontendName, ParamName};
+pub use workflow_name::{WORKFLOW_NAME_MAX, WORKFLOW_SEGMENTS_MAX, WorkflowName};
+
+/// The version byte that starts the canonical bytes of a command.
+pub const VERSION: u8 = 1;
+
+/// The domain tag at the start of the bytes of a command.
+pub const DOMAIN_TAG: &str = "fs-command/1";
+
+/// The longest canonical target text, in bytes.
+pub const MAX_TARGET_TEXT: usize = 2048;
+
+/// The most parameters a command holds.
+pub const MAX_PARAMS: usize = 32;
+
+/// The longest value of a parameter, in bytes.
+pub const MAX_VALUE: usize = 1024;
