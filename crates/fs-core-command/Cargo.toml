@@ -1,6 +1,6 @@
 [package]
 name = "fs-core-command"
-description = "The command of the core as a pure value: mode, target (word, object, program, workflow) and sorted text parameters, the names FrontendName, ParamName and WorkflowName, and the canonical bytes fs-command/1 (encode and decode only)"
+description = "The command of the core as a pure value: mode, target (word, object, program, workflow) and sorted text parameters, the names FrontendName, ParamName and WorkflowName, the canonical bytes fs-command/1, and the answer parts FormatName and AnswerError"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

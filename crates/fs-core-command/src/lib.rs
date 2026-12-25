@@ -12,6 +12,9 @@
 //! * [`FieldReader`], [`write_field`] - the length-prefixed fields themselves, public so another canonical form on the same
 //!   layout reads and writes them with this one code and the same reasons.
 //!
+//! * [`FormatName`], [`AnswerError`] - the name of a format (the first part of a `<format>-syntax` refusal code) and the
+//!   one error of an answer of a call, which carries the reasons of the shared fields whole.
+//!
 //! Layout: a version byte `1`, the domain tag as a length-prefixed field, the mode byte (0 act, 1 render), the target
 //! tag byte (0 word, 1 object, 2 program, 3 workflow) and the target fields, each text field behind a four-byte big-endian
 //! length. An object id is its 16 raw bytes; an absent frontend is a presence byte 0 and a zero-length field. Then the
@@ -28,6 +31,7 @@
 #![deny(missing_docs)]
 #![warn(clippy::pedantic)]
 
+mod answer;
 mod decode;
 mod encode;
 mod error;
@@ -36,6 +40,7 @@ mod model;
 mod names;
 mod workflow_name;
 
+pub use answer::{AnswerError, FormatName};
 pub use decode::decode;
 pub use encode::encode;
 pub use error::CommandError;
