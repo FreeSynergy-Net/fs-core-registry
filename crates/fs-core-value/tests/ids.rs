@@ -97,6 +97,8 @@ fn pr1_the_codes_of_the_problems_are_stable() {
         (ValueProblem::OutOfRange, "out-of-range"),
         (ValueProblem::BadMediaType, "bad-media-type"),
         (ValueProblem::BadId, "bad-id"),
+        (ValueProblem::NoNamespace, "no-namespace"),
+        (ValueProblem::TooManySegments, "too-many-segments"),
     ];
     assert_eq!(ValueProblem::ALL.len(), codes.len());
     for (problem, code) in codes {

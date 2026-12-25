@@ -28,6 +28,10 @@ pub enum ValueProblem {
     BadMediaType,
     /// Not an identifier of the form the type allows (an object id is a UUID of version 7).
     BadId,
+    /// A dotted name needs a namespace: one segment alone is not a name (`common` where `common.cancel` is meant).
+    NoNamespace,
+    /// A dotted name has more segments than the type allows.
+    TooManySegments,
 }
 
 impl ErrorCode for ValueProblem {
@@ -42,6 +46,8 @@ impl ErrorCode for ValueProblem {
         Self::OutOfRange,
         Self::BadMediaType,
         Self::BadId,
+        Self::NoNamespace,
+        Self::TooManySegments,
     ];
 
     fn as_str(self) -> &'static str {
@@ -55,6 +61,8 @@ impl ErrorCode for ValueProblem {
             Self::OutOfRange => "out-of-range",
             Self::BadMediaType => "bad-media-type",
             Self::BadId => "bad-id",
+            Self::NoNamespace => "no-namespace",
+            Self::TooManySegments => "too-many-segments",
         }
     }
 }

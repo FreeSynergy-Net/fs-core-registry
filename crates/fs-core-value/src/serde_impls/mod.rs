@@ -10,6 +10,7 @@ mod helpers;
 mod media_type;
 mod object_id;
 mod person_ref;
+mod profile_object_name;
 mod reference;
 mod revision;
 

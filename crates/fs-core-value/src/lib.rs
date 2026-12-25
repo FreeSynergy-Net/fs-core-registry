@@ -1,6 +1,6 @@
 //! `fs-core-value`: the pure values of the core, checked once at the edge and read as written afterwards.
 //!
-//! * Names: [`CheckedName`], [`KindName`], [`CommandWord`], [`ModuleName`], [`ProgramName`] and the one kebab rule [`check_kebab`].
+//! * Names: [`CheckedName`], [`KindName`], [`CommandWord`], [`ModuleName`], [`ProfileName`], [`ObjectName`], [`ProgramName`] and the one kebab rule [`check_kebab`].
 //! * Identity: [`ObjectId`] (UUID version 7), [`Reference`] (the absolute IRI that is the id of an object), [`Revision`],
 //!   [`MediaType`], [`FileRef`].
 //! * People and origin: [`PartyKind`], [`PersonRef`], [`ChangeOrigin`].
@@ -44,7 +44,8 @@ pub use file_ref::FileRef;
 pub use media_type::MediaType;
 pub use names::{
     COMMAND_WORD_MAX, CheckedName, CommandWord, KEBAB_WORD_MAX, KIND_NAME_MAX, KindName,
-    MODULE_NAME_MAX, ModuleName, PROGRAM_NAME_MAX, ProgramName, check_kebab,
+    MODULE_NAME_MAX, ModuleName, OBJECT_NAME_MAX, OBJECT_NAME_SEGMENTS_MAX, ObjectName,
+    PROFILE_NAME_MAX, PROGRAM_NAME_MAX, ProfileName, ProgramName, check_kebab,
 };
 pub use object_id::ObjectId;
 pub use party::{PARTY_KIND_WORDS, PartyKind, PersonRef};

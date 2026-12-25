@@ -1,0 +1,39 @@
+//! The optional serde forms of the two names: round trips and refusals.
+//!
+//! Pattern: Conformance rows.
+#![cfg(feature = "serde")]
+
+use fs_core_value::{CheckedName, ObjectName, ProfileName};
+use serde::Serialize;
+use serde::de::DeserializeOwned;
+
+/// The text of the error a refusal gives.
+fn refused<T: DeserializeOwned>(json: &str) -> String {
+    serde_json::from_str::<T>(json)
+        .err()
+        .expect("must be refused")
+        .to_string()
+}
+
+fn round<T: Serialize + DeserializeOwned + PartialEq + std::fmt::Debug>(value: &T, json: &str) {
+    assert_eq!(serde_json::to_string(value).unwrap(), json);
+    assert_eq!(&serde_json::from_str::<T>(json).unwrap(), value);
+}
+
+/// SR-9: a profile name and an object name are their text; what the parser refuses is refused with its problem key.
+#[test]
+fn sr9_profile_name_and_object_name() {
+    round(&ProfileName::parse("bot-seat").unwrap(), "\"bot-seat\"");
+    round(
+        &ObjectName::parse("common.cancel").unwrap(),
+        "\"common.cancel\"",
+    );
+    assert!(refused::<ProfileName>("\"Bot\"").contains("value-problem-character"));
+    assert!(refused::<ProfileName>("\"\"").contains("value-problem-empty"));
+    assert!(refused::<ObjectName>("\"common\"").contains("value-problem-no-namespace"));
+    assert!(
+        refused::<ObjectName>("\"a.b.c.d.e.f.g.h.i\"").contains("value-problem-too-many-segments")
+    );
+    assert!(refused::<ObjectName>("\"common..x\"").contains("value-problem-character"));
+    assert!(serde_json::from_str::<ObjectName>("7").is_err());
+}
