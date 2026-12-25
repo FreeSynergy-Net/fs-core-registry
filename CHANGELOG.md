@@ -4,6 +4,9 @@ Version = tag.
 
 ## Unreleased
 
+- `fs-core-value` breaking against the shape it replaces: the `ValueProblem` codes are `value-problem-<name>` (the replaced shape had `problem.uri.bad`-style names), and `ObjectId::from_uuid(uuid::Uuid)` became `ObjectId::from_bytes([u8; 16])` (no `uuid` crate). Consumers switch in their own wave.
+- `fs-core-value`: the two foreign crates are taken at their minimum version (`iri-string 0.7.16`, `unicode-normalization 0.1.26`, the lock keeps CI exact) with default features off (`iri-string` keeps `alloc`).
+- `fs-core-value`: the pure values of the core. Names `CheckedName`, `KindName`, `CommandWord`, `ModuleName`, `ProgramName` (short form, `of_installed`, reserved words) and the kebab rule `check_kebab`; `ObjectId` (UUID version 7, no `uuid` crate), `Reference`, `Revision`, `MediaType`, `FileRef`; `PartyKind`, `PersonRef`, `ChangeOrigin`; `BasicType` (33 numbers and words), `BasicValue`, `ValueKindName`, `StandardName`, `Count`, `Written`, `Canonical`; `ValueProblem` with stable codes (`value-problem-<name>`, an `ErrorCode` of `fs-core-code`). Rows NM-1 to NM-4, ID-1 to ID-5, PR-1, BT-1, VK-1, SN-1, CN-1, FR-1, RM-1 to RM-6, CO-1 to CO-4, RP-1 to RP-10, PN-1 to PN-3. Foreign crates: `iri-string` (RFC 3987 for `Reference`), `unicode-normalization` (NFC for one clean line).
 - `fs-core-code`: `ErrorCode`, `Coded<C>`, `Code`, `Param`, `message_key`: what went wrong as a stable code with typed parameters, never a sentence. Rows CD-1 to CD-7. No dependency.
 - `fs-core-time`: `Utc`, the instant (UTC milliseconds), its canonical text for the years 0 to 9999. Rows UT-1 to UT-4. No dependency.
 

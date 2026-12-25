@@ -1,0 +1,53 @@
+//! `fs-core-value`: the pure values of the core, checked once at the edge and read as written afterwards.
+//!
+//! * Names: [`CheckedName`], [`KindName`], [`CommandWord`], [`ModuleName`], [`ProgramName`] and the one kebab rule [`check_kebab`].
+//! * Identity: [`ObjectId`] (UUID version 7), [`Reference`] (the absolute IRI that is the id of an object), [`Revision`],
+//!   [`MediaType`], [`FileRef`].
+//! * People and origin: [`PartyKind`], [`PersonRef`], [`ChangeOrigin`].
+//! * Kinds of value: [`BasicType`] with the trait [`BasicValue`], and the names [`ValueKindName`] and [`StandardName`]
+//!   with [`Count`], [`Written`] and [`Canonical`].
+//! * Refusals: [`ValueProblem`], a stable code per reason (`ErrorCode` of `fs-core-code`).
+//!
+//! No wire form, no clock, no storage, no serde. Layer 1: depends on `fs-core-code`, and on two foreign crates only where a
+//! value cannot work without one (see `Cargo.toml`).
+//!
+//! Pattern: Value object.
+
+#![deny(missing_docs)]
+#![warn(clippy::pedantic)]
+
+mod basic_type;
+mod basic_value;
+mod change_origin;
+mod count;
+mod file_ref;
+mod media_type;
+mod names;
+mod object_id;
+mod party;
+mod problem;
+mod reference;
+mod revision;
+mod standard_name;
+mod text_line;
+mod value_kind_name;
+mod written;
+
+pub use basic_type::BasicType;
+pub use basic_value::BasicValue;
+pub use change_origin::ChangeOrigin;
+pub use count::Count;
+pub use file_ref::FileRef;
+pub use media_type::MediaType;
+pub use names::{
+    COMMAND_WORD_MAX, CheckedName, CommandWord, KEBAB_WORD_MAX, KIND_NAME_MAX, KindName,
+    MODULE_NAME_MAX, ModuleName, PROGRAM_NAME_MAX, ProgramName, check_kebab,
+};
+pub use object_id::ObjectId;
+pub use party::{PARTY_KIND_WORDS, PartyKind, PersonRef};
+pub use problem::ValueProblem;
+pub use reference::{Reference, URI_MAX};
+pub use revision::Revision;
+pub use standard_name::{STANDARD_NAME_MAX, StandardName};
+pub use value_kind_name::{VALUE_KIND_NAME_MAX, ValueKindName};
+pub use written::{Canonical, Written};

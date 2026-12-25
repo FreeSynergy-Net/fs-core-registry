@@ -1,6 +1,6 @@
 # fs-core-registry
 
-Three small layer-0 crates, std only, no dependency: `fs-core-registry` (the registry pattern), `fs-core-code` (stable codes with typed parameters) and `fs-core-time` (the instant `Utc`).
+Four small crates: `fs-core-registry` (the registry pattern), `fs-core-code` (stable codes with typed parameters) and `fs-core-time` (the instant `Utc`), all layer 0 (std only, no dependency); and `fs-core-value` (the pure values: checked names, object id, reference, revision, media type, person reference, change origin, file reference, basic type, value kind name, with `ValueProblem` as stable codes; depends on `fs-core-code`, `iri-string` and `unicode-normalization`).
 
 The ONE registry pattern of the FreeSynergy core, layer 0 (std only, no dependency).
 
