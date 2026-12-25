@@ -16,7 +16,7 @@ pub enum AnswerError {
     BadName,
     /// A detail text of a refusal is longer than 1 KiB.
     DetailTooLong,
-    /// An answer tag or a window state byte is unknown.
+    /// An answer tag, or the basic type number of an output, is unknown.
     UnknownTag,
     /// A presence byte is neither 0 nor 1, or it disagrees with its field.
     BadPresence,

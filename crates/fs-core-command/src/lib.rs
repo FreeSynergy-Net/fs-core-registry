@@ -12,6 +12,9 @@
 //! * [`FieldReader`], [`write_field`] - the length-prefixed fields themselves, public so another canonical form on the same
 //!   layout reads and writes them with this one code and the same reasons.
 //!
+//! * [`CommandAnswer`], [`Refusal`], [`RefusalCode`], [`encode_answer`], [`decode_answer`] - the answer of a call and its
+//!   canonical bytes `fs-command-answer/1`. The answer names no part type: its output is a generic [`AnswerValue`] (a basic
+//!   type and its text) and a door refuses with a [`CodeWord`]; a part converts at its own edge.
 //! * [`FormatName`], [`AnswerError`] - the name of a format (the first part of a `<format>-syntax` refusal code) and the
 //!   one error of an answer of a call, which carries the reasons of the shared fields whole.
 //!
@@ -40,7 +43,10 @@ mod model;
 mod names;
 mod workflow_name;
 
-pub use answer::{AnswerError, FormatName};
+pub use answer::{
+    ANSWER_DOMAIN_TAG, ANSWER_VERSION, AnswerError, AnswerValue, CodeWord, CommandAnswer,
+    FormatName, MAX_DETAIL, MAX_OUTPUT_TEXT, Refusal, RefusalCode, decode_answer, encode_answer,
+};
 pub use decode::decode;
 pub use encode::encode;
 pub use error::CommandError;
