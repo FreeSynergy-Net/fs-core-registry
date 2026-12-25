@@ -16,5 +16,6 @@
 - [ ] `fs-core-object`: its `ObjectId` switches to the one of `fs-core-value`, no conversion layer between the two.
 - [ ] `fs-core-module`: drops its own `WorkflowName` wrapper and uses `ModuleName` of `fs-core-value`.
 - [ ] `fs-core-value`: keep a row of `BasicType` against the kernel schema until the schema moves (the word table is written by hand).
+- [ ] `fs-core-value` feature `serde`: `Reference` and the other values are read as text of the parser, so a spelling the parser takes (a braced or `urn:uuid:` object id) is also read; if a wire form must take one spelling only, a row and a stricter reader are needed. `ChangeOrigin` reads `""` of a part as not said (as `ChangeOrigin::new` does).
 
 Prepared with the help of an AI assistant (Claude).

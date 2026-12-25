@@ -8,7 +8,8 @@
 //!   with [`Count`], [`Written`] and [`Canonical`].
 //! * Refusals: [`ValueProblem`], a stable code per reason (`ErrorCode` of `fs-core-code`).
 //!
-//! No wire form, no clock, no storage, no serde. Layer 1: depends on `fs-core-code`, and on two foreign crates only where a
+//! No wire form, no clock, no storage. The optional feature `serde` (off by default) adds hand-written `Serialize` and
+//! `Deserialize` of the checked values: each reads through its own parser and refuses what the parser refuses. Layer 1: depends on `fs-core-code`, and on two foreign crates only where a
 //! value cannot work without one (see `Cargo.toml`).
 //!
 //! Pattern: Value object.
@@ -28,6 +29,8 @@ mod party;
 mod problem;
 mod reference;
 mod revision;
+#[cfg(feature = "serde")]
+mod serde_impls;
 mod standard_name;
 mod text_line;
 mod value_kind_name;

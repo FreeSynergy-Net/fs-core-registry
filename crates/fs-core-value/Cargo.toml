@@ -14,3 +14,13 @@ fs-core-code = { version = "0.1.0", registry = "freesynergy", path = "../fs-core
 # `unicode-normalization` composes a clean line to NFC for `ChangeOrigin` and `StandardName`.
 iri-string = { version = "0.7.16", default-features = false, features = ["alloc"] }
 unicode-normalization = { version = "0.1.26", default-features = false }
+# Optional and off by default: the hand-written `Serialize` and `Deserialize` of the checked values (feature `serde`). `serde` is
+# a foreign crate; no derive is used, so no value can be built around its parser.
+serde = { version = "1", default-features = false, features = ["alloc"], optional = true }
+
+[features]
+default = []
+serde = ["dep:serde"]
+
+[dev-dependencies]
+serde_json = { version = "1", default-features = false, features = ["alloc"] }
