@@ -119,13 +119,27 @@ impl Code {
     }
 }
 
-/// A technical text for logs only (`conformance-error-duplicate-rule (rule=a.b)`); a window must not show it.
-/// Writes `text` with every control character as its escape (`\n`, `\u{1b}`), so a parameter that came from outside can never
-/// start a second line of a log or move the cursor of a terminal. Other characters (accents, other scripts) pass unchanged.
-fn write_clean(f: &mut fmt::Formatter<'_>, text: &str) -> fmt::Result {
+/// True for the Unicode format characters that change how text is drawn without being drawn themselves (zero-width, bidi
+/// controls, the byte order mark, the soft hyphen, the tag characters: the whole category Cf): they can hide or reorder what a log line says.
+fn is_format(c: char) -> bool {
+    matches!(c,
+        '\u{ad}' | '\u{61c}' | '\u{2028}' | '\u{2029}' | '\u{180e}' | '\u{200b}'..='\u{200f}' | '\u{202a}'..='\u{202e}'
+        | '\u{2060}'..='\u{2064}' | '\u{2066}'..='\u{206f}' | '\u{feff}' | '\u{fff9}'..='\u{fffb}'
+        | '\u{600}'..='\u{605}' | '\u{6dd}' | '\u{70f}' | '\u{8e2}' | '\u{110bd}' | '\u{110cd}'
+        | '\u{1d173}'..='\u{1d17a}' | '\u{e0001}' | '\u{e0020}'..='\u{e007f}'
+    )
+}
+
+/// Writes `text` so it cannot change the shape of the log line: control and format characters, the backslash and the double
+/// quote are written as escapes; with `key` also the characters that separate parameters (`,` `=` `(` `)` and the space).
+/// Other characters (accents, other scripts) pass unchanged.
+fn write_clean(f: &mut fmt::Formatter<'_>, text: &str, key: bool) -> fmt::Result {
     for c in text.chars() {
-        if c.is_control() {
-            write!(f, "{}", c.escape_default())?;
+        let separator = key && matches!(c, ',' | '=' | '(' | ')' | ' ');
+        if c.is_control() || is_format(c) || separator {
+            write!(f, "{}", c.escape_unicode())?;
+        } else if c == '\\' || c == '"' {
+            write!(f, "\\{c}")?;
         } else {
             write!(f, "{c}")?;
         }
@@ -133,15 +147,20 @@ fn write_clean(f: &mut fmt::Formatter<'_>, text: &str) -> fmt::Result {
     Ok(())
 }
 
+/// A technical text for logs only (`conformance-error-duplicate-rule (rule="a.b")`); a window must not show it.
 impl fmt::Display for Code {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         write!(f, "{}{}", self.prefix, self.name)?;
         for (i, (k, v)) in self.params.iter().enumerate() {
             f.write_str(if i == 0 { " (" } else { ", " })?;
-            write_clean(f, k)?;
+            write_clean(f, k, true)?;
             f.write_str("=")?;
             match v {
-                Param::Text(t) => write_clean(f, t)?,
+                Param::Text(t) => {
+                    f.write_str("\"")?;
+                    write_clean(f, t, false)?;
+                    f.write_str("\"")?;
+                }
                 Param::Number(n) => write!(f, "{n}")?,
             }
         }

@@ -86,7 +86,10 @@ fn display_is_a_log_text() {
         .with_text("rule", "a.b")
         .with_number("limit", 10)
         .erase();
-    assert_eq!(code.to_string(), "demo-error-too-much (rule=a.b, limit=10)");
+    assert_eq!(
+        code.to_string(),
+        "demo-error-too-much (rule=\"a.b\", limit=10)"
+    );
 }
 
 /// The catalog lists every code once, names are kebab case.
@@ -114,18 +117,35 @@ fn with_param_adds_unchanged() {
     );
 }
 
-/// CD-8: a text parameter or a key with control characters never writes a second line or an escape sequence into a log: the
-/// control characters appear as their escapes, and ordinary text (accents, other scripts) is unchanged.
+/// CD-8: a text parameter or a key with control characters, Unicode format characters or separators never writes a second line,
+/// a fake parameter or a hidden part into a log: they appear as `\u{..}` escapes, a text value is quoted with the backslash and
+/// the quote escaped (so a written backslash-n and an escaped newline differ), and ordinary text (accents, other scripts) is
+/// unchanged.
 #[test]
-fn display_escapes_control_characters() {
+fn display_escapes_what_changes_the_shape_of_a_line() {
     let code = Coded::new(Demo::TooMuch)
-        .with_text("rule", "a\nFAKE-LINE\r\u{1b}[31m\0")
-        .with_text("k\ney", "größe-日本")
+        .with_text(
+            "rule",
+            "a\nFAKE\r\u{1b}[31m\0\u{202e}x\u{200b}\u{2028}\u{600}\u{e0041}",
+        )
+        .with_text("k,ey= (x)", "größe-日本")
+        .with_text("t", "a\", k=\"v\") \\n")
         .erase();
     let shown = code.to_string();
-    assert!(!shown.chars().any(char::is_control), "{shown:?}");
+    assert!(
+        !shown.chars().any(|c| c.is_control()
+            || matches!(
+                c,
+                '\u{202e}' | '\u{200b}' | '\u{2028}' | '\u{600}' | '\u{e0041}'
+            )),
+        "{shown:?}"
+    );
     assert_eq!(
         shown,
-        "demo-error-too-much (rule=a\\nFAKE-LINE\\r\\u{1b}[31m\\u{0}, k\\ney=größe-日本)"
+        concat!(
+            "demo-error-too-much (rule=\"a\\u{a}FAKE\\u{d}\\u{1b}[31m\\u{0}\\u{202e}x\\u{200b}\\u{2028}\\u{600}\\u{e0041}\", ",
+            "k\\u{2c}ey\\u{3d}\\u{20}\\u{28}x\\u{29}=\"größe-日本\", ",
+            "t=\"a\\\", k=\\\"v\\\") \\\\n\")"
+        )
     );
 }
