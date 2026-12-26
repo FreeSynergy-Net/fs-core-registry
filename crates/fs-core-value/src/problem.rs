@@ -32,6 +32,8 @@ pub enum ValueProblem {
     NoNamespace,
     /// A dotted name has more segments than the type allows.
     TooManySegments,
+    /// A context reference does not start with a dot and one of its root words (`subject`, `input`, `step`).
+    UnknownRoot,
 }
 
 impl ErrorCode for ValueProblem {
@@ -48,6 +50,7 @@ impl ErrorCode for ValueProblem {
         Self::BadId,
         Self::NoNamespace,
         Self::TooManySegments,
+        Self::UnknownRoot,
     ];
 
     fn as_str(self) -> &'static str {
@@ -63,6 +66,7 @@ impl ErrorCode for ValueProblem {
             Self::BadId => "bad-id",
             Self::NoNamespace => "no-namespace",
             Self::TooManySegments => "too-many-segments",
+            Self::UnknownRoot => "unknown-root",
         }
     }
 }

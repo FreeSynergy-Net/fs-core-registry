@@ -99,6 +99,7 @@ fn pr1_the_codes_of_the_problems_are_stable() {
         (ValueProblem::BadId, "bad-id"),
         (ValueProblem::NoNamespace, "no-namespace"),
         (ValueProblem::TooManySegments, "too-many-segments"),
+        (ValueProblem::UnknownRoot, "unknown-root"),
     ];
     assert_eq!(ValueProblem::ALL.len(), codes.len());
     for (problem, code) in codes {

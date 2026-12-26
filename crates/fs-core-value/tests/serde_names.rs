@@ -37,3 +37,19 @@ fn sr9_profile_name_and_object_name() {
     assert!(refused::<ObjectName>("\"common..x\"").contains("value-problem-character"));
     assert!(serde_json::from_str::<ObjectName>("7").is_err());
 }
+
+/// SR-10: a context reference and its parts are their text; what the parser refuses is refused with its problem key.
+#[test]
+fn sr10_context_reference() {
+    use fs_core_value::{ContextRef, FieldPath, InputName, StepName};
+    round(
+        &ContextRef::parse(".step.a.b.c").unwrap(),
+        "\".step.a.b.c\"",
+    );
+    round(&ContextRef::Subject, "\".subject\"");
+    round(&FieldPath::parse("a.b").unwrap(), "\"a.b\"");
+    round(&InputName::parse("repo").unwrap(), "\"repo\"");
+    round(&StepName::parse("fetch").unwrap(), "\"fetch\"");
+    assert!(refused::<ContextRef>("\".subject.x\"").starts_with("value-problem-too-many-segments"));
+    assert!(refused::<ContextRef>("\"input.x\"").starts_with("value-problem-unknown-root"));
+}

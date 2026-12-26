@@ -1,6 +1,8 @@
 //! `fs-core-value`: the pure values of the core, checked once at the edge and read as written afterwards.
 //!
 //! * Names: [`CheckedName`], [`KindName`], [`CommandWord`], [`ModuleName`], [`ProfileName`], [`ObjectName`], [`ProgramName`] and the one kebab rule [`check_kebab`].
+//! * Context reference: [`ContextRef`] (`.subject`, `.input.<name>`, `.step.<step>.<field>`) with [`InputName`], [`StepName`], [`FieldPath`]
+//!   and the one table of limits [`CONTEXT_REF_LIMITS`].
 //! * Identity: [`ObjectId`] (UUID version 7), [`Reference`] (the absolute IRI that is the id of an object), [`Revision`],
 //!   [`MediaType`], [`FileRef`].
 //! * People and origin: [`PartyKind`], [`PersonRef`], [`ChangeOrigin`].
@@ -22,6 +24,7 @@ mod activity;
 mod basic_type;
 mod basic_value;
 mod change_origin;
+mod context_ref;
 mod count;
 mod file_ref;
 mod media_type;
@@ -42,13 +45,17 @@ pub use activity::ActivityKind;
 pub use basic_type::BasicType;
 pub use basic_value::BasicValue;
 pub use change_origin::ChangeOrigin;
+pub use context_ref::{
+    CONTEXT_REF_LIMITS, ContextRef, ContextRefBytesError, ContextRefLimits, FieldPath,
+};
 pub use count::Count;
 pub use file_ref::FileRef;
 pub use media_type::MediaType;
 pub use names::{
-    COMMAND_WORD_MAX, CheckedName, CommandWord, KEBAB_WORD_MAX, KIND_NAME_MAX, KindName,
-    MODULE_NAME_MAX, ModuleName, OBJECT_NAME_MAX, OBJECT_NAME_SEGMENTS_MAX, ObjectName,
-    PROFILE_NAME_MAX, PROGRAM_NAME_MAX, ProfileName, ProgramName, check_kebab,
+    COMMAND_WORD_MAX, CheckedName, CommandWord, INPUT_NAME_MAX, InputName, KEBAB_WORD_MAX,
+    KIND_NAME_MAX, KindName, MODULE_NAME_MAX, ModuleName, OBJECT_NAME_MAX,
+    OBJECT_NAME_SEGMENTS_MAX, ObjectName, PROFILE_NAME_MAX, PROGRAM_NAME_MAX, ProfileName,
+    ProgramName, STEP_NAME_MAX, StepName, check_kebab,
 };
 pub use object_id::ObjectId;
 pub use party::{PARTY_KIND_WORDS, PartyKind, PersonRef};
