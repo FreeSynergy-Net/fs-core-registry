@@ -13,6 +13,7 @@
 - [ ] `fs-core-value`: the word table of `BasicType` is written by hand (the kernel schema `types.capnp` is the owner); a row against the schema must exist where the schema moves. `PERSON_ART_WORDS`/`PersonArt` of the kernel types head are the older twin of `PartyKind`; they are not taken.
 - [ ] `fs-core-value`: `ObjectId::from_uuid(uuid::Uuid)` became `ObjectId::from_bytes([u8; 16])` (no `uuid` crate); every consumer switches in its own wave.
 - [ ] `fs-core-value`: the only two foreign crates are `iri-string` (RFC 3987 parsing of an absolute IRI for `Reference`) and `unicode-normalization` (NFC composition for one clean line); both are foreign code that is never rebuilt here, taken at their minimum version (the lock keeps CI exact) with default features off, and followed upstream in the fixed rhythm.
+- [ ] `fs-core-time`: the connector contract drops its own `BootId`, `Ticks`, `TicksSource` and every user imports them from here; the clock kind crate uses the same.
 - [ ] `fs-core-object`: its `ObjectId` switches to the one of `fs-core-value`, no conversion layer between the two.
 - [ ] `fs-core-module`: drops its own `WorkflowName` wrapper and uses `ModuleName` of `fs-core-value`.
 - [ ] `fs-core-value`: keep a row of `BasicType` against the kernel schema until the schema moves (the word table is written by hand).
