@@ -120,7 +120,8 @@ impl Code {
 }
 
 /// True for the Unicode format characters that change how text is drawn without being drawn themselves (zero-width, bidi
-/// controls, the byte order mark, the soft hyphen, the tag characters: the whole category Cf): they can hide or reorder what a log line says.
+/// controls, the byte order mark, the soft hyphen, the tag characters): they can hide or reorder what a log line says. This is a
+/// list of the format characters of the category Cf known when it was written, not the whole category.
 fn is_format(c: char) -> bool {
     matches!(c,
         '\u{ad}' | '\u{61c}' | '\u{2028}' | '\u{2029}' | '\u{180e}' | '\u{200b}'..='\u{200f}' | '\u{202a}'..='\u{202e}'
