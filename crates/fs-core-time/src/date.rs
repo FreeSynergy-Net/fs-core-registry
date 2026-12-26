@@ -6,6 +6,7 @@ use std::fmt;
 
 use crate::civil::{FIRST_DAY, LAST_DAY, civil_from_days, days_from_civil, days_in_month};
 use crate::problem::TimeProblem;
+use crate::weekday::Weekday;
 
 /// The length of the canonical text, `YYYY-MM-DD`.
 const TEXT_BYTES: usize = 10;
@@ -100,6 +101,16 @@ impl Date {
     #[must_use]
     pub fn to_days(&self) -> i64 {
         days_from_civil(self.year, self.month, self.day)
+    }
+
+    /// The day of the week. 1970-01-01 was a Thursday, so the index from Monday is `(days + 3)` modulo 7.
+    #[must_use]
+    pub fn weekday(&self) -> Weekday {
+        let index = (self.to_days() + 3).rem_euclid(7);
+        u8::try_from(index)
+            .ok()
+            .and_then(Weekday::from_monday_index)
+            .unwrap_or(Weekday::Monday)
     }
 
     /// The date `days` days after 1970-01-01 (negative: before it).

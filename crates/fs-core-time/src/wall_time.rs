@@ -8,6 +8,7 @@ use std::fmt;
 use crate::civil::{civil_from_days, days_from_civil, days_in_month};
 use crate::date::Date;
 use crate::problem::TimeProblem;
+use crate::weekday::Weekday;
 
 /// The first and the last second that have a canonical text (0000-01-01T00:00:00 and 9999-12-31T23:59:59).
 const FIRST_SECOND: i64 = -62_167_219_200;
@@ -116,6 +117,12 @@ impl WallTime {
     #[must_use]
     pub const fn date(&self) -> Date {
         Date::from_fields(self.year, self.month, self.day)
+    }
+
+    /// The day of the week of the calendar day.
+    #[must_use]
+    pub fn weekday(&self) -> Weekday {
+        self.date().weekday()
     }
 
     /// Seconds since 1970-01-01T00:00:00 read as a wall clock: no zone, no leap second, a day is exactly 86400 seconds

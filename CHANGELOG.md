@@ -2,6 +2,10 @@
 
 Version = tag.
 
+## Unreleased
+
+- `fs-core-time` (additive, std only): `Weekday`, Monday to Sunday, with `from_monday_index` (0 to 6, else `None`), `monday_index`, `as_str` and `Display` (English names), ordered by its index from Monday. `Date::weekday()` and `WallTime::weekday()` (1970-01-01 was a Thursday). The civil arithmetic gets a `debug_assert!` on the day range of `civil_from_days`; release builds behave as before.
+
 ## 0.3.0
 
 - `fs-core-time` (additive, std only, no dependency): the calendar values a calendar format needs. `WallTime` is a local date and time without a zone (year 0 to 9999, a real calendar day with leap years, hour 0 to 23, minute and second 0 to 59, second 60 refused); the one text is `YYYY-MM-DDTHH:MM:SS` (19 bytes), `parse(text(x)) == x`, ordered by its fields, and it never becomes a `Utc` (that needs zone rules, a port of the host). `Zone` is a checked IANA zone name (1 to 64 bytes, `/`-separated segments of letters, digits and `_ - + .`, each starting with a letter or digit, so `UTC`, `Europe/Berlin`, `Etc/GMT+1`), kept as given, with the rules not inside; limits in the table `ZONE_LIMITS` (total 64, segment 32). `Span` is a JSCalendar duration of nominal days plus exact seconds (`Span::new(days, seconds)`, never merged), limits in `SPAN_LIMITS` (36500 days, 4294967295 seconds); the one text is `P`, `<n>D`, then `T` with `<n>H`, `<n>M`, `<n>S` for the parts above 0, the zero span is `PT0S`; weeks, fractions, a sign and any other spelling are refused. New `TimeProblem` (`Empty`, `TooLong`, `Character`, `OutOfRange`) with stable `code()` text `time-problem-<reason>`. Rows WT-1 to WT-6, ZN-1 to ZN-4, SP-1 to SP-6.
