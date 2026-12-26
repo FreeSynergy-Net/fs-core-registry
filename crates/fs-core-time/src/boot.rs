@@ -97,10 +97,11 @@ impl Ticks {
 /// The boot-time counter a part counts its deadlines on, and the id of the boot it belongs to (on Linux `CLOCK_BOOTTIME`,
 /// which counts suspend; never an `Instant`, never wall time). The layer that knows the machine implements it; tests hand
 /// in a fake. A family without such a counter answers `None`, and every caller then fails closed.
+///
+/// There is one method on purpose: the boot id and the ticks come from ONE look at the machine, so a reboot can never
+/// pair the id of one boot with the ticks of another, and no implementation can answer the two apart.
 pub trait TicksSource: Send + Sync {
-    /// The id of the boot; `None` when this family has no such counter.
-    fn boot(&self) -> Option<BootId>;
-
-    /// The time since that boot; `None` as above.
-    fn now(&self) -> Option<Ticks>;
+    /// The id of the boot and the time since that boot, read together; `None` when this family has no such counter or
+    /// the machine could not give one consistent look.
+    fn read(&self) -> Option<(BootId, Ticks)>;
 }

@@ -1,7 +1,8 @@
-//! The boot-time facts: rows BT-1 to BT-4.
+//! The boot-time facts: rows BT-1 to BT-5.
 //!
 //! Pattern: Conformance rows (the accepted and refused texts, the order and the edge of the sum, the port as an object).
 
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::Duration;
 
 use fs_core_time::{BOOT_ID_MAX, BootId, BootIdProblem, Ticks, TicksSource};
@@ -47,12 +48,13 @@ fn bt3_ticks_order_and_add_without_wrapping() {
 struct Counter(Option<u64>);
 
 impl TicksSource for Counter {
-    fn boot(&self) -> Option<BootId> {
-        self.0.map(|_| BootId::parse("boot-1").unwrap())
-    }
-
-    fn now(&self) -> Option<Ticks> {
-        self.0.map(|s| Ticks::since_boot(Duration::from_secs(s)))
+    fn read(&self) -> Option<(BootId, Ticks)> {
+        self.0.map(|s| {
+            (
+                BootId::parse("boot-1").unwrap(),
+                Ticks::since_boot(Duration::from_secs(s)),
+            )
+        })
     }
 }
 
@@ -60,8 +62,44 @@ impl TicksSource for Counter {
 #[test]
 fn bt4_a_ticks_source_works_as_an_object() {
     let none: Box<dyn TicksSource> = Box::new(Counter(None));
-    assert!(none.boot().is_none() && none.now().is_none());
+    assert!(none.read().is_none());
     let some: Box<dyn TicksSource> = Box::new(Counter(Some(3)));
-    assert_eq!(some.boot(), Some(BootId::parse("boot-1").unwrap()));
-    assert_eq!(some.now(), Some(Ticks::since_boot(Duration::from_secs(3))));
+    assert_eq!(
+        some.read(),
+        Some((
+            BootId::parse("boot-1").unwrap(),
+            Ticks::since_boot(Duration::from_secs(3))
+        ))
+    );
+}
+
+/// A source that moves to the next boot at each look: the id and the ticks of one answer always belong together.
+struct Rebooting(AtomicU64);
+
+impl TicksSource for Rebooting {
+    fn read(&self) -> Option<(BootId, Ticks)> {
+        let look = self.0.fetch_add(1, Ordering::SeqCst);
+        // Boot `n` runs for `n` seconds when it is looked at: the ticks name their boot.
+        Some((
+            BootId::parse(&format!("boot-{look}")).unwrap(),
+            Ticks::since_boot(Duration::from_secs(look)),
+        ))
+    }
+}
+
+/// BT-5: the trait has the one method `read`, so a boot id of one look can never come with the ticks of another: a
+/// source that reboots between looks still hands out id and ticks of the same look.
+#[test]
+fn bt5_one_read_keeps_the_boot_id_and_the_ticks_of_one_look() {
+    let source = Rebooting(AtomicU64::new(1));
+    for _ in 0..5 {
+        let (boot, ticks) = source.read().unwrap();
+        let look: u64 = boot
+            .as_str()
+            .strip_prefix("boot-")
+            .unwrap()
+            .parse()
+            .unwrap();
+        assert_eq!(ticks.elapsed(), Duration::from_secs(look));
+    }
 }
