@@ -25,17 +25,17 @@ fn wd1_index_round_trip() {
     assert_eq!(Weekday::from_monday_index(255), None);
 }
 
-/// WD-2: English names, the same for `as_str` and `Display`; order follows the index.
+/// WD-2: code keys (lower case English), the same for `as_str` and `Display`; order follows the index.
 #[test]
 fn wd2_names_and_order() {
     let names = [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday",
-        "Sunday",
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday",
     ];
     for (day, name) in WEEK.into_iter().zip(names) {
         assert_eq!(day.as_str(), name);

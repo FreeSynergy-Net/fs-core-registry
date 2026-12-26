@@ -4,7 +4,7 @@ Version = tag.
 
 ## Unreleased
 
-- `fs-core-time` (additive, std only): `Weekday`, Monday to Sunday, with `from_monday_index` (0 to 6, else `None`), `monday_index`, `as_str` and `Display` (English names), ordered by its index from Monday. `Date::weekday()` and `WallTime::weekday()` (1970-01-01 was a Thursday). The civil arithmetic gets a `debug_assert!` on the day range of `civil_from_days`; release builds behave as before.
+- `fs-core-time` (additive, std only): `Weekday`, Monday to Sunday, with `from_monday_index` (0 to 6, else `None`), `monday_index`, `as_str` and `Display` (the lower-case code key, `monday` to `sunday`, for storage and logs; a person sees a weekday only through a text object), ordered by its index from Monday. `Date::weekday()` and `WallTime::weekday()` (1970-01-01 was a Thursday). The civil arithmetic gets a `debug_assert!` on the day range of `civil_from_days`; release builds behave as before.
 
 ## 0.3.0
 

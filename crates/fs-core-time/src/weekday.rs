@@ -45,17 +45,18 @@ impl Weekday {
         self as u8
     }
 
-    /// The English name, `Monday` to `Sunday`.
+    /// The code key of the day, `monday` to `sunday` (lower case English). It is a stable key for storage and logs, not text for a
+    /// person: a screen shows a weekday only through a text object.
     #[must_use]
     pub const fn as_str(self) -> &'static str {
         match self {
-            Self::Monday => "Monday",
-            Self::Tuesday => "Tuesday",
-            Self::Wednesday => "Wednesday",
-            Self::Thursday => "Thursday",
-            Self::Friday => "Friday",
-            Self::Saturday => "Saturday",
-            Self::Sunday => "Sunday",
+            Self::Monday => "monday",
+            Self::Tuesday => "tuesday",
+            Self::Wednesday => "wednesday",
+            Self::Thursday => "thursday",
+            Self::Friday => "friday",
+            Self::Saturday => "saturday",
+            Self::Sunday => "sunday",
         }
     }
 }
