@@ -34,6 +34,8 @@ pub enum ValueProblem {
     TooManySegments,
     /// A context reference does not start with a dot and one of its root words (`subject`, `input`, `step`).
     UnknownRoot,
+    /// The word of an outcome is not one of the four (`yes`, `no`, `nothing`, `not-yet`).
+    UnknownOutcome,
 }
 
 impl ErrorCode for ValueProblem {
@@ -51,6 +53,7 @@ impl ErrorCode for ValueProblem {
         Self::NoNamespace,
         Self::TooManySegments,
         Self::UnknownRoot,
+        Self::UnknownOutcome,
     ];
 
     fn as_str(self) -> &'static str {
@@ -67,6 +70,7 @@ impl ErrorCode for ValueProblem {
             Self::NoNamespace => "no-namespace",
             Self::TooManySegments => "too-many-segments",
             Self::UnknownRoot => "unknown-root",
+            Self::UnknownOutcome => "unknown-outcome",
         }
     }
 }

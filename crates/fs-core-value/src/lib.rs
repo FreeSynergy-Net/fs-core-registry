@@ -3,6 +3,8 @@
 //! * Names: [`CheckedName`], [`KindName`], [`CommandWord`], [`ModuleName`], [`ProfileName`], [`ObjectName`], [`ProgramName`] and the one kebab rule [`check_kebab`].
 //! * Context reference: [`ContextRef`] (`.subject`, `.input.<name>`, `.step.<step>.<field>`) with [`InputName`], [`StepName`], [`FieldPath`]
 //!   and the one table of limits [`CONTEXT_REF_LIMITS`].
+//! * Outcome: [`Outcome`] (`yes`, `yes:<object id>`, `no:<reason>`, `nothing`, `not-yet:<pending>`) with [`Reason`], [`Pending`] and the one
+//!   table of limits [`OUTCOME_LIMITS`].
 //! * Identity: [`ObjectId`] (UUID version 7), [`Reference`] (the absolute IRI that is the id of an object), [`Revision`],
 //!   [`MediaType`], [`FileRef`].
 //! * People and origin: [`PartyKind`], [`PersonRef`], [`ChangeOrigin`].
@@ -30,6 +32,7 @@ mod file_ref;
 mod media_type;
 mod names;
 mod object_id;
+mod outcome;
 mod party;
 mod problem;
 mod reference;
@@ -58,6 +61,7 @@ pub use names::{
     ProgramName, STEP_NAME_MAX, StepName, check_kebab,
 };
 pub use object_id::ObjectId;
+pub use outcome::{OUTCOME_LIMITS, Outcome, OutcomeBytesError, OutcomeLimits, Pending, Reason};
 pub use party::{PARTY_KIND_WORDS, PartyKind, PersonRef};
 pub use problem::ValueProblem;
 pub use reference::{Reference, URI_MAX};

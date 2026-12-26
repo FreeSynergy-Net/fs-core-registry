@@ -53,3 +53,17 @@ fn sr10_context_reference() {
     assert!(refused::<ContextRef>("\".subject.x\"").starts_with("value-problem-too-many-segments"));
     assert!(refused::<ContextRef>("\"input.x\"").starts_with("value-problem-unknown-root"));
 }
+
+/// SR-11: an outcome and its two words are their text; what the parser refuses is refused with its problem key.
+#[test]
+fn sr11_outcome() {
+    use fs_core_value::{Outcome, Pending, Reason};
+    round(&Outcome::Nothing, "\"nothing\"");
+    round(&Outcome::parse("no:busy").unwrap(), "\"no:busy\"");
+    round(&Reason::parse("busy").unwrap(), "\"busy\"");
+    round(&Pending::parse("review").unwrap(), "\"review\"");
+    assert!(refused::<Outcome>("\"maybe\"").contains("value-problem-unknown-outcome"));
+    assert!(refused::<Outcome>("\"no:\"").contains("value-problem-empty"));
+    assert!(refused::<Reason>("\"a:b\"").contains("value-problem-character"));
+    assert!(serde_json::from_str::<Outcome>("3").is_err());
+}

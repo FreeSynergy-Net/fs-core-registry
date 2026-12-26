@@ -11,6 +11,7 @@ mod file_ref;
 mod helpers;
 mod media_type;
 mod object_id;
+mod outcome;
 mod person_ref;
 mod profile_object_name;
 mod reference;
