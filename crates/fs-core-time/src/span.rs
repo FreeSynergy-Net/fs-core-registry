@@ -1,4 +1,6 @@
-//! `Span`: a JSCalendar duration, nominal days plus exact seconds.
+//! `Span`: a JSCalendar duration, nominal days plus exact seconds. `Span::parse` reads ONE canonical spelling only, a subset of the
+//! JSCalendar duration: a calendar format that reads foreign durations (`PT90S`, `P1W`, `PT1H0M`, fractions) normalises them itself
+//! and builds the value with `Span::new` (a lossy case is that format's loss entry).
 //!
 //! Pattern: Value object. Days and seconds are never merged: a day is not 86400 seconds here, because a day across a
 //! daylight saving change is longer or shorter.
@@ -24,7 +26,7 @@ pub const SPAN_LIMITS: SpanLimits = SpanLimits {
 
 /// A duration of nominal days plus exact seconds. The canonical text has one spelling: `P`, the days as `<n>D` when there
 /// are any, then `T` and the hours, minutes and seconds as `<n>H`, `<n>M`, `<n>S` when each is above 0; the zero span is
-/// `PT0S`. Ordered by days, then seconds (an order of the fields, not of the length of time).
+/// `PT0S`. Ordered by days, then seconds: a STORAGE order of the fields only, not of the length of time (`P1D` sorts below `PT90000S`).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct Span {
     days: u32,

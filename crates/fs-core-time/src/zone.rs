@@ -1,7 +1,8 @@
 //! `Zone`: the checked name of an IANA time zone.
 //!
 //! Pattern: Value object. Only the name is held; the rules (offsets, daylight saving) are not inside, because they change
-//! and belong to a port of the host.
+//! and belong to a port of the host. Equality is by spelling and case counts: `europe/berlin` and `Europe/Berlin` are two values; the
+//! host port that resolves a zone decides which spellings it knows.
 
 use std::fmt;
 

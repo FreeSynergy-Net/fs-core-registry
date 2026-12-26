@@ -1,7 +1,7 @@
 //! `WallTime`: a local date and time without a zone.
 //!
 //! Pattern: Value object. It never becomes a [`Utc`](crate::Utc): that needs the rules of a zone, which belong to a port of
-//! the host.
+//! the host. The second 60 (a leap second) is refused: a calendar format that reads one maps it itself.
 
 use std::fmt;
 
