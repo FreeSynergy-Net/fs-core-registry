@@ -37,6 +37,11 @@ pub(crate) fn days_from_civil(year: u16, month: u8, day: u8) -> i64 {
 /// The calendar date `(year, month, day)` of a day count since 1970-01-01. The caller keeps the count inside
 /// `FIRST_DAY..=LAST_DAY`, so the year fits `u16`.
 pub(crate) fn civil_from_days(days: i64) -> (u16, u8, u8) {
+    // The callers check the range first; a count outside the supported span is a bug of the caller, caught in debug builds.
+    debug_assert!(
+        (FIRST_DAY..=LAST_DAY).contains(&days),
+        "day count outside the supported span"
+    );
     let z = days + 719_468;
     let era = z.div_euclid(146_097);
     let doe = z.rem_euclid(146_097);
