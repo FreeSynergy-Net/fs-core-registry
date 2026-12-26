@@ -1,27 +1,26 @@
 //! The canonical encoder of a command.
 //!
-//! Pattern: Builder - writes the fields in their one fixed order.
+//! Pattern: Builder - writes the fields in their one fixed order, after checking the whole size before allocating.
 
 use crate::fields::{NAME_MAX, write_field};
+use crate::param::{KIND_LIST, KIND_TEXT};
 
 use fs_core_value::KIND_NAME_MAX;
 
 use crate::{
-    Command, CommandError, DOMAIN_TAG, MAX_VALUE, Mode, Target, VERSION, WORKFLOW_NAME_MAX,
+    Command, CommandError, DOMAIN_TAG, LIMITS, Mode, Param, ParamName, Target, VERSION,
+    WORKFLOW_NAME_MAX,
 };
 
-/// The canonical bytes of a command: deterministic, so the same command always gives the same bytes.
-///
-/// # Errors
-/// A field over its limit; a command built by `Command::new` never has one.
-pub fn encode(command: &Command) -> Result<Vec<u8>, CommandError> {
+/// The bytes of a command up to the parameter count: the version, the domain tag, the mode and the target.
+fn head(mode: Mode, target: &Target) -> Result<Vec<u8>, CommandError> {
     let mut out = vec![VERSION];
     write_field(&mut out, DOMAIN_TAG.as_bytes(), DOMAIN_TAG.len())?;
-    out.push(match command.mode() {
+    out.push(match mode {
         Mode::Act => 0,
         Mode::Render => 1,
     });
-    match command.target() {
+    match target {
         Target::Word { module, word } => {
             out.push(0);
             write_field(&mut out, module.to_string().as_bytes(), NAME_MAX)?;
@@ -46,11 +45,61 @@ pub fn encode(command: &Command) -> Result<Vec<u8>, CommandError> {
             write_field(&mut out, name.as_str().as_bytes(), WORKFLOW_NAME_MAX)?;
         }
     }
-    let count = u16::try_from(command.params().len()).map_err(|_| CommandError::TooManyParams)?;
+    Ok(out)
+}
+
+/// How many bytes one parameter takes: its name field, its kind byte and its value.
+fn param_len(name: &ParamName, param: &Param) -> usize {
+    let value = match param {
+        Param::Text(text) => 4 + text.len(),
+        Param::List(list) => {
+            2 + list
+                .items()
+                .iter()
+                .map(|item| 4 + item.len())
+                .sum::<usize>()
+        }
+    };
+    4 + name.as_str().len() + 1 + value
+}
+
+/// The canonical bytes of a command: deterministic, so the same command always gives the same bytes.
+///
+/// # Errors
+/// `CommandTooLarge` when the whole command would be over 64 KiB (checked before anything big is allocated); a field
+/// over its limit.
+pub fn encode(command: &Command) -> Result<Vec<u8>, CommandError> {
+    let mut out = head(command.mode(), command.target())?;
+    let params = command.params();
+    let total = out.len()
+        + 2
+        + params
+            .iter()
+            .map(|(name, param)| param_len(name, param))
+            .sum::<usize>();
+    if total > LIMITS.command_bytes {
+        return Err(CommandError::CommandTooLarge);
+    }
+    out.reserve(total - out.len());
+    let count = u16::try_from(params.len()).map_err(|_| CommandError::TooManyParams)?;
     out.extend_from_slice(&count.to_be_bytes());
-    for (name, value) in command.params() {
+    for (name, param) in params {
         write_field(&mut out, name.as_str().as_bytes(), NAME_MAX)?;
-        write_field(&mut out, value.as_bytes(), MAX_VALUE)?;
+        match param {
+            Param::Text(text) => {
+                out.push(KIND_TEXT);
+                write_field(&mut out, text.as_bytes(), LIMITS.text_bytes)?;
+            }
+            Param::List(list) => {
+                out.push(KIND_LIST);
+                let items =
+                    u16::try_from(list.len()).map_err(|_| CommandError::TooManyListItems)?;
+                out.extend_from_slice(&items.to_be_bytes());
+                for item in list.items() {
+                    write_field(&mut out, item.as_bytes(), LIMITS.item_bytes)?;
+                }
+            }
+        }
     }
     Ok(out)
 }

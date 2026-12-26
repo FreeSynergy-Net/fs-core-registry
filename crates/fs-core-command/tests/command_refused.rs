@@ -1,13 +1,16 @@
 //! The command: every refusal of the decoder and of the builder at the wire, truncation at every cut. Pattern: Conformance rows CR-1 to CR-10.
 
 use fs_core_command::{
-    Command, CommandError, FrontendName, Mode, ParamName, Target, decode, encode,
+    Command, CommandError, FrontendName, Mode, Param, ParamName, Target, decode, encode,
 };
 use fs_core_value::{CheckedName, CommandWord, ModuleName, ProgramName};
 
 const ID: &str = "01934f5e-7b3c-7a11-8c2d-123456789abc";
-fn param(name: &str, value: &str) -> (ParamName, String) {
-    (ParamName::parse(name).unwrap(), value.to_owned())
+fn param(name: &str, value: &str) -> (ParamName, Param) {
+    (
+        ParamName::parse(name).unwrap(),
+        Param::Text(value.to_owned()),
+    )
 }
 
 fn command() -> Command {
@@ -48,10 +51,10 @@ fn trailing_bytes_are_refused() {
 #[test]
 fn a_wrong_version_and_a_wrong_domain_are_refused() {
     let mut bytes = encode(&command()).unwrap();
-    bytes[0] = 2;
+    bytes[0] = 1;
     assert_eq!(decode(&bytes), Err(CommandError::WrongVersion));
     let mut bytes = encode(&command()).unwrap();
-    bytes[5 + 11] = b'2';
+    bytes[5 + 11] = b'1';
     assert_eq!(decode(&bytes), Err(CommandError::WrongDomain));
 }
 
@@ -90,12 +93,15 @@ fn a_bad_presence_byte_is_refused() {
 /// The two parameters `a` and `b` of `word_bytes` with their order or count changed on the wire.
 fn with_params(params: &[(&str, &str)], count: u16) -> Vec<u8> {
     let mut bytes = word_bytes();
-    bytes.truncate(bytes.len() - (2 + 4 + 1 + 4 + 1));
+    bytes.truncate(bytes.len() - (2 + 4 + 1 + 1 + 4 + 1));
     bytes.extend_from_slice(&count.to_be_bytes());
     for (name, value) in params {
-        for text in [name, value] {
+        for (at, text) in [name, value].into_iter().enumerate() {
             bytes.extend_from_slice(&u32::try_from(text.len()).unwrap().to_be_bytes());
             bytes.extend_from_slice(text.as_bytes());
+            if at == 0 {
+                bytes.push(0);
+            }
         }
     }
     bytes

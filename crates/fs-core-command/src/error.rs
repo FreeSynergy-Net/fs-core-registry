@@ -40,6 +40,18 @@ pub enum CommandError {
     UnsortedParams,
     /// Bytes remain after the last field.
     TrailingBytes,
+    /// A parameter kind byte is neither text nor list.
+    UnknownParamKind,
+    /// An item of a list is empty.
+    ListItemEmpty,
+    /// A list holds more than 256 items.
+    TooManyListItems,
+    /// An item of a list is longer than 256 bytes.
+    ListItemTooLong,
+    /// The items of a list together are longer than 16 KiB.
+    ListTooLong,
+    /// The whole canonical command is longer than 64 KiB.
+    CommandTooLarge,
 }
 
 impl fmt::Display for CommandError {
@@ -61,6 +73,12 @@ impl fmt::Display for CommandError {
             Self::BadPresence => "bad presence byte",
             Self::UnsortedParams => "parameters are not sorted",
             Self::TrailingBytes => "trailing bytes",
+            Self::UnknownParamKind => "unknown parameter kind",
+            Self::ListItemEmpty => "a list item is empty",
+            Self::TooManyListItems => "too many list items",
+            Self::ListItemTooLong => "a list item is too long",
+            Self::ListTooLong => "a list is too long",
+            Self::CommandTooLarge => "the command is too large",
         })
     }
 }

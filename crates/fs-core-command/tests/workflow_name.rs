@@ -103,7 +103,7 @@ fn the_canonical_bytes_of_a_dotted_workflow_target_are_fixed() {
     )
     .unwrap();
     let mut expected = vec![VERSION, 0, 0, 0, 12];
-    expected.extend_from_slice(b"fs-command/1");
+    expected.extend_from_slice(b"fs-command/2");
     expected.extend_from_slice(&[0, 3, 0, 0, 0, u8::try_from(name.len()).unwrap()]);
     expected.extend_from_slice(name.as_bytes());
     expected.extend_from_slice(&[0, 0]);

@@ -4,9 +4,7 @@
 
 use fs_core_value::{CommandWord, KindName, ModuleName, ObjectId, ProgramName};
 
-use crate::{
-    CommandError, FrontendName, MAX_PARAMS, MAX_TARGET_TEXT, MAX_VALUE, ParamName, WorkflowName,
-};
+use crate::{CommandError, FrontendName, LIMITS, Param, ParamName, WorkflowName};
 
 /// What the command asks for: do it, or show the result.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -76,31 +74,35 @@ impl Target {
 pub struct Command {
     mode: Mode,
     target: Target,
-    params: Vec<(ParamName, String)>,
+    params: Vec<(ParamName, Param)>,
 }
 
 impl Command {
     /// A command; the parameters are sorted by name, so the order given never matters.
     ///
     /// # Errors
-    /// `TooManyParams` (over 32), `ParamValueTooLong` (a value over 1 KiB), `DuplicateParam` (a name twice),
-    /// `TargetTooLong` (the target text over 2 KiB).
+    /// `TooManyParams` (over 32), `ParamValueTooLong` (a text value over 1 KiB), `DuplicateParam` (a name twice),
+    /// `TargetTooLong` (the target text over 2 KiB). A list is checked when it is built (`ParamList::new`); the size of
+    /// the whole canonical command is checked by `encode`.
     pub fn new(
         mode: Mode,
         target: Target,
-        mut params: Vec<(ParamName, String)>,
+        mut params: Vec<(ParamName, Param)>,
     ) -> Result<Self, CommandError> {
-        if params.len() > MAX_PARAMS {
+        if params.len() > LIMITS.params {
             return Err(CommandError::TooManyParams);
         }
-        if params.iter().any(|(_, value)| value.len() > MAX_VALUE) {
+        if params
+            .iter()
+            .any(|(_, value)| matches!(value, Param::Text(text) if text.len() > LIMITS.text_bytes))
+        {
             return Err(CommandError::ParamValueTooLong);
         }
         params.sort_by(|a, b| a.0.cmp(&b.0));
         if params.windows(2).any(|pair| pair[0].0 == pair[1].0) {
             return Err(CommandError::DuplicateParam);
         }
-        if target.text().len() > MAX_TARGET_TEXT {
+        if target.text().len() > LIMITS.target_text_bytes {
             return Err(CommandError::TargetTooLong);
         }
         Ok(Self {
@@ -124,7 +126,7 @@ impl Command {
 
     /// The parameters, sorted by name, each name once.
     #[must_use]
-    pub fn params(&self) -> &[(ParamName, String)] {
+    pub fn params(&self) -> &[(ParamName, Param)] {
         &self.params
     }
 

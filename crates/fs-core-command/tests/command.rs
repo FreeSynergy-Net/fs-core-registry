@@ -1,15 +1,18 @@
 //! The command: building, bounds, order independence, target text, round trips and golden bytes. Pattern: Conformance rows CM-1 to CM-13.
 
 use fs_core_command::{
-    Command, CommandError, DOMAIN_TAG, FrontendName, MAX_PARAMS, MAX_TARGET_TEXT, MAX_VALUE, Mode,
-    ParamName, Target, VERSION, WorkflowName, decode, encode,
+    Command, CommandError, DOMAIN_TAG, FrontendName, LIMITS, Mode, Param, ParamName, Target,
+    VERSION, WorkflowName, decode, encode,
 };
 use fs_core_value::{CheckedName, CommandWord, KindName, ModuleName, ObjectId, ProgramName};
 
 const ID: &str = "01934f5e-7b3c-7a11-8c2d-123456789abc";
 
-fn param(name: &str, value: &str) -> (ParamName, String) {
-    (ParamName::parse(name).unwrap(), value.to_owned())
+fn param(name: &str, value: &str) -> (ParamName, Param) {
+    (
+        ParamName::parse(name).unwrap(),
+        Param::Text(value.to_owned()),
+    )
 }
 
 fn word() -> Target {
@@ -73,12 +76,12 @@ fn a_duplicate_name_is_refused() {
 /// CM-3: thirty two params pass and thirty three are refused.
 #[test]
 fn thirty_two_params_pass_and_thirty_three_are_refused() {
-    let many = |count: usize| -> Vec<(ParamName, String)> {
+    let many = |count: usize| -> Vec<(ParamName, Param)> {
         (0..count)
             .map(|i| param(&format!("p{i:02}x"), "v"))
             .collect()
     };
-    assert_eq!(MAX_PARAMS, 32);
+    assert_eq!(LIMITS.params, 32);
     assert!(Command::new(Mode::Act, word(), many(32)).is_ok());
     assert_eq!(
         Command::new(Mode::Act, word(), many(33)).unwrap_err(),
@@ -89,7 +92,7 @@ fn thirty_two_params_pass_and_thirty_three_are_refused() {
 /// CM-4: a value of 1024 bytes passes and 1025 is refused.
 #[test]
 fn a_value_of_1024_bytes_passes_and_1025_is_refused() {
-    assert_eq!(MAX_VALUE, 1024);
+    assert_eq!(LIMITS.text_bytes, 1024);
     let value = |len: usize| vec![param("a", &"x".repeat(len))];
     assert!(Command::new(Mode::Act, word(), value(1024)).is_ok());
     assert_eq!(
@@ -111,7 +114,7 @@ fn a_value_is_any_utf8_text() {
 /// CM-6: the target text ceiling lies above every checked target.
 #[test]
 fn the_target_text_ceiling_lies_above_every_checked_target() {
-    assert_eq!(MAX_TARGET_TEXT, 2048);
+    assert_eq!(LIMITS.target_text_bytes, 2048);
     let kind = KindName::parse(&"K".repeat(64)).unwrap();
     let longest = Target::Object {
         kind,
@@ -167,7 +170,7 @@ fn every_kind_round_trips_in_both_modes() {
             assert_eq!(decode(&bytes).unwrap(), command);
         }
     }
-    assert_eq!(DOMAIN_TAG, "fs-command/1");
+    assert_eq!(DOMAIN_TAG, "fs-command/2");
 }
 
 fn golden(mode: Mode, target: Target) -> String {
@@ -194,7 +197,7 @@ fn golden_program() {
 fn golden_workflow() {
     assert_eq!(golden(Mode::Render, workflow()), GOLDEN_WORKFLOW);
 }
-const GOLDEN_WORD: &str = "010000000c66732d636f6d6d616e642f310000000000056576656e7400000006637265617465000200000001610000000131000000046e616d6500000003c3a462";
-const GOLDEN_OBJECT: &str = "010000000c66732d636f6d6d616e642f310101000000045461736b01934f5e7b3c7a118c2d123456789abc000200000001610000000131000000046e616d6500000003c3a462";
-const GOLDEN_PROGRAM: &str = "010000000c66732d636f6d6d616e642f3100020000000963616c656e646172730100000007636f6d70616374000200000001610000000131000000046e616d6500000003c3a462";
-const GOLDEN_WORKFLOW: &str = "010000000c66732d636f6d6d616e642f3101030000000d7765656b6c792d726576696577000200000001610000000131000000046e616d6500000003c3a462";
+const GOLDEN_WORD: &str = "020000000c66732d636f6d6d616e642f320000000000056576656e740000000663726561746500020000000161000000000131000000046e616d650000000003c3a462";
+const GOLDEN_OBJECT: &str = "020000000c66732d636f6d6d616e642f320101000000045461736b01934f5e7b3c7a118c2d123456789abc00020000000161000000000131000000046e616d650000000003c3a462";
+const GOLDEN_PROGRAM: &str = "020000000c66732d636f6d6d616e642f3200020000000963616c656e646172730100000007636f6d7061637400020000000161000000000131000000046e616d650000000003c3a462";
+const GOLDEN_WORKFLOW: &str = "020000000c66732d636f6d6d616e642f3201030000000d7765656b6c792d72657669657700020000000161000000000131000000046e616d650000000003c3a462";
