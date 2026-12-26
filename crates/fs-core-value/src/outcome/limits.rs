@@ -2,6 +2,8 @@
 //!
 //! Pattern: Specification table - the numbers the parser and the decoder read, named nowhere else.
 
+use crate::KEBAB_WORD_MAX;
+
 /// The limits of an outcome, as data: read by the parser and the decoder, named nowhere else.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct OutcomeLimits {
@@ -13,6 +15,6 @@ pub struct OutcomeLimits {
 
 /// The one table of limits of [`Outcome`](crate::Outcome); raised only by a later minor release.
 pub const OUTCOME_LIMITS: OutcomeLimits = OutcomeLimits {
-    name_bytes: 63,
+    name_bytes: KEBAB_WORD_MAX,
     text_bytes: 100,
 };

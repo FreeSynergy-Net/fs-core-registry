@@ -16,7 +16,8 @@ const WORD_NOT_YET: &str = "not-yet";
 /// there is one), `No` (with the reason as a code), `Nothing` (the decision has no say; it is not a `No`) and `NotYet` (the
 /// decision waits for something named by a code). The text form is the only spelling: `yes`, `yes:<object id>`,
 /// `no:<reason>`, `nothing`, `not-yet:<pending>`, lower case, no whitespace.
-#[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
+/// Outcomes have no order (no `Ord`): a `Yes` is not greater than a `No`, and no decision may be built from a maximum or minimum.
+#[derive(Clone, Debug, PartialEq, Eq, Hash)]
 pub enum Outcome {
     /// Yes, with the optional object that is the result.
     Yes(Option<ObjectId>),

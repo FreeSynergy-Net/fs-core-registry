@@ -132,7 +132,8 @@ fn yes_id_is_strict() {
     );
 }
 
-/// OU-5: golden bytes of the four kinds, and the round trip.
+/// OU-5: golden bytes of the four kinds, and the round trip. A word field is four length bytes (big-endian) and then the bytes: the
+/// same layout the command crate writes for its fields (`write_field`), kept here as a private copy; the literals below are that layout.
 #[test]
 fn golden_bytes() {
     assert_eq!(Outcome::Yes(None).to_bytes(), [0, 0]);
