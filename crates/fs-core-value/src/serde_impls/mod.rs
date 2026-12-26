@@ -4,6 +4,7 @@
 //! around its checks, and no form is accepted that the parser refuses. A refusal is an error whose text is the message
 //! key of the [`ValueProblem`] (`value-problem-bad-id`).
 
+mod activity;
 mod change_origin;
 mod file_ref;
 mod helpers;

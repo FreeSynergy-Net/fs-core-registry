@@ -18,5 +18,6 @@
 - [ ] `fs-core-module`: drops its own `WorkflowName` wrapper and uses `ModuleName` of `fs-core-value`.
 - [ ] `fs-core-value`: keep a row of `BasicType` against the kernel schema until the schema moves (the word table is written by hand).
 - [ ] `fs-core-value` feature `serde`: `Reference` and the other values are read as text of the parser, so a spelling the parser takes (a braced or `urn:uuid:` object id) is also read; if a wire form must take one spelling only, a row and a stricter reader are needed. `ChangeOrigin` reads `""` of a part as not said (as `ChangeOrigin::new` does).
+- [ ] `fs-core-value`: `ActivityKind` is the closed list of the `ActivityStreams` 2.0 words the catalogs use; a catalog reader parses its `activity` field through it, and the older twin in the kernel types head is not taken (a consumer switches in its own wave, no re-export).
 
 Prepared with the help of an AI assistant (Claude).

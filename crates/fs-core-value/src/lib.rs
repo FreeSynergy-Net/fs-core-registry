@@ -4,6 +4,7 @@
 //! * Identity: [`ObjectId`] (UUID version 7), [`Reference`] (the absolute IRI that is the id of an object), [`Revision`],
 //!   [`MediaType`], [`FileRef`].
 //! * People and origin: [`PartyKind`], [`PersonRef`], [`ChangeOrigin`].
+//! * Activity words: [`ActivityKind`], the closed list of the `ActivityStreams` 2.0 activity types of the command catalog.
 //! * Kinds of value: [`BasicType`] with the trait [`BasicValue`], and the names [`ValueKindName`] and [`StandardName`]
 //!   with [`Count`], [`Written`] and [`Canonical`].
 //! * Refusals: [`ValueProblem`], a stable code per reason (`ErrorCode` of `fs-core-code`).
@@ -17,6 +18,7 @@
 #![deny(missing_docs)]
 #![warn(clippy::pedantic)]
 
+mod activity;
 mod basic_type;
 mod basic_value;
 mod change_origin;
@@ -36,6 +38,7 @@ mod text_line;
 mod value_kind_name;
 mod written;
 
+pub use activity::ActivityKind;
 pub use basic_type::BasicType;
 pub use basic_value::BasicValue;
 pub use change_origin::ChangeOrigin;
