@@ -82,8 +82,9 @@ impl Command {
     ///
     /// # Errors
     /// `TooManyParams` (over 32), `ParamValueTooLong` (a text value over 1 KiB), `DuplicateParam` (a name twice),
-    /// `TargetTooLong` (the target text over 2 KiB). A list is checked when it is built (`ParamList::new`); the size of
-    /// the whole canonical command is checked by `encode`.
+    /// `TargetTooLong` (the target text over 2 KiB), `CommandTooLarge` (the whole canonical command over 64 KiB). A list is
+    /// checked when it is built (`ParamList::new`); the whole size is checked here by the same function `encode` uses, so every
+    /// command that exists can be encoded.
     pub fn new(
         mode: Mode,
         target: Target,
@@ -105,11 +106,13 @@ impl Command {
         if target.text().len() > LIMITS.target_text_bytes {
             return Err(CommandError::TargetTooLong);
         }
-        Ok(Self {
+        let command = Self {
             mode,
             target,
             params,
-        })
+        };
+        crate::encode::encoded_size(&command)?;
+        Ok(command)
     }
 
     /// The mode.

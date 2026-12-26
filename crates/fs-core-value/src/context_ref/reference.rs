@@ -17,7 +17,8 @@ const ROOT_STEP: &str = "step";
 /// whitespace, at most [`CONTEXT_REF_LIMITS`]`.text_bytes` bytes.
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum ContextRef {
-    /// The subject of the run.
+    /// The subject of the run: it resolves to the object id of the subject as its canonical text. It has no field path; a field
+    /// of the subject is read by a step of its own and then used as `.step.<step>.<field>`.
     Subject,
     /// A named input of the run.
     Input(InputName),

@@ -63,6 +63,26 @@ fn param_len(name: &ParamName, param: &Param) -> usize {
     4 + name.as_str().len() + 1 + value
 }
 
+/// The size the canonical bytes of a command take, checked against the one cap. `Command::new` and `encode` both ask this one
+/// function, so every command that can be built can be encoded.
+///
+/// # Errors
+/// `CommandTooLarge` when the whole command would be over the cap; a target field over its limit.
+pub(crate) fn encoded_size(command: &Command) -> Result<usize, CommandError> {
+    let head_len = head(command.mode(), command.target())?.len();
+    let total = head_len
+        + 2
+        + command
+            .params()
+            .iter()
+            .map(|(name, param)| param_len(name, param))
+            .sum::<usize>();
+    if total > LIMITS.command_bytes {
+        return Err(CommandError::CommandTooLarge);
+    }
+    Ok(total)
+}
+
 /// The canonical bytes of a command: deterministic, so the same command always gives the same bytes.
 ///
 /// # Errors
@@ -71,15 +91,7 @@ fn param_len(name: &ParamName, param: &Param) -> usize {
 pub fn encode(command: &Command) -> Result<Vec<u8>, CommandError> {
     let mut out = head(command.mode(), command.target())?;
     let params = command.params();
-    let total = out.len()
-        + 2
-        + params
-            .iter()
-            .map(|(name, param)| param_len(name, param))
-            .sum::<usize>();
-    if total > LIMITS.command_bytes {
-        return Err(CommandError::CommandTooLarge);
-    }
+    let total = encoded_size(command)?;
     out.reserve(total - out.len());
     let count = u16::try_from(params.len()).map_err(|_| CommandError::TooManyParams)?;
     out.extend_from_slice(&count.to_be_bytes());

@@ -108,15 +108,15 @@ fn the_wire_refuses_a_bad_list() {
     assert_eq!(decode(&wire(&[&[0xff]], 1)), Err(CommandError::NotText));
 }
 
-/// A command of exactly `size` bytes: three lists at the byte bound, a fourth list that grows by whole items, and a
-/// text that fills the rest.
-fn command_of_size(size: usize) -> Command {
+/// The parameters of a command of exactly `size` bytes: three lists at the byte bound, a fourth list that grows by whole
+/// items, and a text that fills the rest.
+fn params_of_size(size: usize) -> Vec<(ParamName, Param)> {
     let full = LIMITS.list_bytes / LIMITS.item_bytes;
     for tail in 0..full {
         let base = encode(&command(with_pad(full, tail, 0))).unwrap().len();
         let gap = size - base;
         if gap <= 700 {
-            return command(with_pad(full, tail, gap));
+            return with_pad(full, tail, gap);
         }
     }
     unreachable!("the lists reach the cap before the text is needed");
@@ -137,18 +137,20 @@ fn with_pad(full: usize, tail_items: usize, pad: usize) -> Vec<(ParamName, Param
     ]
 }
 
-/// PL-10: a command of exactly the cap encodes and decodes; one byte more is refused by encode and by decode.
+/// PL-10: a command of exactly the cap encodes and decodes; one byte more is refused when the command is built and by decode.
 #[test]
 fn the_whole_command_cap_is_held_at_the_boundary() {
     assert_eq!(MAX_COMMAND_BYTES, 65536);
     assert_eq!(LIMITS.command_bytes, MAX_COMMAND_BYTES);
-    let at_cap = command_of_size(MAX_COMMAND_BYTES);
+    let at_cap = command(params_of_size(MAX_COMMAND_BYTES));
     let bytes = encode(&at_cap).unwrap();
     assert_eq!(bytes.len(), MAX_COMMAND_BYTES);
     assert_eq!(decode(&bytes).unwrap(), at_cap);
 
-    let over = command_of_size(MAX_COMMAND_BYTES + 1);
-    assert_eq!(encode(&over), Err(CommandError::CommandTooLarge));
+    // One byte more cannot even be built: `Command::new` asks the same size function as `encode`, so no command exists that
+    // `encode` would refuse.
+    let over = Command::new(Mode::Act, word(), params_of_size(MAX_COMMAND_BYTES + 1));
+    assert_eq!(over, Err(CommandError::CommandTooLarge));
     let mut long = bytes;
     long.push(0);
     assert_eq!(decode(&long), Err(CommandError::CommandTooLarge));
@@ -209,4 +211,22 @@ fn a_long_text_and_trailing_bytes_are_refused() {
     let mut bytes = encode(&command(vec![list("a", &["x"])])).unwrap();
     bytes.push(0);
     assert_eq!(decode(&bytes), Err(CommandError::TrailingBytes));
+}
+
+/// PL-15: a command that cannot be encoded cannot be built: 32 lists of 16 KiB each are refused by `Command::new`.
+#[test]
+fn a_command_over_the_cap_is_refused_when_built() {
+    let big = vec!["x".repeat(LIMITS.item_bytes); LIMITS.list_bytes / LIMITS.item_bytes];
+    let params: Vec<_> = (0..LIMITS.params)
+        .map(|n| {
+            (
+                ParamName::parse(&format!("list-{n}")).unwrap(),
+                Param::List(ParamList::new(big.clone()).unwrap()),
+            )
+        })
+        .collect();
+    assert_eq!(
+        Command::new(Mode::Act, word(), params),
+        Err(CommandError::CommandTooLarge)
+    );
 }
