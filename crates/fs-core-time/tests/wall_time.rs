@@ -1,8 +1,8 @@
-//! The wall time: rows WT-1 to WT-6.
+//! The wall time: rows WT-1 to WT-9.
 //!
 //! Pattern: Conformance rows (golden texts, every refusal, calendar edges).
 
-use fs_core_time::{TimeProblem, WallTime};
+use fs_core_time::{Date, TimeProblem, WallTime};
 
 fn make(y: u16, mo: u8, d: u8, h: u8, mi: u8, s: u8) -> Result<WallTime, TimeProblem> {
     WallTime::new(y, mo, d, h, mi, s)
@@ -157,4 +157,88 @@ fn wt6_ordering() {
     list.sort();
     assert_eq!(list[0].year(), 0);
     assert_eq!(list[1], early);
+}
+
+/// WT-7: known second counts, the edges and the seconds before 1970.
+#[test]
+fn wt7_seconds_known_values() {
+    assert_eq!(make(1970, 1, 1, 0, 0, 0).unwrap().to_seconds(), 0);
+    assert_eq!(make(1970, 1, 1, 0, 0, 1).unwrap().to_seconds(), 1);
+    assert_eq!(make(1969, 12, 31, 23, 59, 59).unwrap().to_seconds(), -1);
+    assert_eq!(make(1970, 1, 2, 0, 0, 0).unwrap().to_seconds(), 86_400);
+    assert_eq!(make(2000, 1, 1, 0, 0, 0).unwrap().to_seconds(), 946_684_800);
+    assert_eq!(
+        make(2024, 2, 29, 12, 30, 45).unwrap().to_seconds(),
+        1_709_209_845
+    );
+    assert_eq!(
+        make(0, 1, 1, 0, 0, 0).unwrap().to_seconds(),
+        -62_167_219_200
+    );
+    assert_eq!(
+        make(9999, 12, 31, 23, 59, 59).unwrap().to_seconds(),
+        253_402_300_799
+    );
+    assert_eq!(WallTime::from_seconds(0), make(1970, 1, 1, 0, 0, 0));
+    assert_eq!(WallTime::from_seconds(-1), make(1969, 12, 31, 23, 59, 59));
+    assert_eq!(
+        WallTime::from_seconds(1_709_209_845),
+        make(2024, 2, 29, 12, 30, 45)
+    );
+    assert_eq!(
+        WallTime::from_seconds(-62_167_219_200),
+        make(0, 1, 1, 0, 0, 0)
+    );
+    assert_eq!(
+        WallTime::from_seconds(253_402_300_799),
+        make(9999, 12, 31, 23, 59, 59)
+    );
+}
+
+/// WT-8: the round trip over a spread of the range plus every edge, and one past each bound.
+#[test]
+fn wt8_seconds_round_trip_and_bounds() {
+    for seconds in (-62_167_219_200..=253_402_300_799).step_by(1_000_003) {
+        let value = WallTime::from_seconds(seconds).unwrap();
+        assert_eq!(value.to_seconds(), seconds);
+        assert_eq!(WallTime::parse(&value.text()), Ok(value));
+    }
+    for seconds in [
+        -62_167_219_200,
+        -62_167_219_199,
+        -86_401,
+        -86_400,
+        -1,
+        0,
+        1,
+        86_399,
+        86_400,
+        253_402_300_798,
+        253_402_300_799,
+    ] {
+        assert_eq!(
+            WallTime::from_seconds(seconds).unwrap().to_seconds(),
+            seconds
+        );
+    }
+    for seconds in [-62_167_219_201, 253_402_300_800, i64::MIN, i64::MAX] {
+        assert_eq!(
+            WallTime::from_seconds(seconds),
+            Err(TimeProblem::OutOfRange)
+        );
+    }
+}
+
+/// WT-9: the date of a wall time agrees with the days of the seconds.
+#[test]
+fn wt9_date_agrees_with_seconds() {
+    let value = make(2024, 2, 29, 23, 59, 59).unwrap();
+    assert_eq!(value.date(), Date::new(2024, 2, 29).unwrap());
+    assert_eq!(
+        value.to_seconds().div_euclid(86_400),
+        value.date().to_days()
+    );
+    let before = make(1969, 12, 31, 0, 0, 1).unwrap();
+    assert_eq!(before.date().to_days(), -1);
+    assert_eq!(before.to_seconds().div_euclid(86_400), -1);
 }

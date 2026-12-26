@@ -5,7 +5,13 @@
 
 use std::fmt;
 
+use crate::civil::{civil_from_days, days_from_civil, days_in_month};
+use crate::date::Date;
 use crate::problem::TimeProblem;
+
+/// The first and the last second that have a canonical text (0000-01-01T00:00:00 and 9999-12-31T23:59:59).
+const FIRST_SECOND: i64 = -62_167_219_200;
+const LAST_SECOND: i64 = 253_402_300_799;
 
 /// The length of the canonical text, `YYYY-MM-DDTHH:MM:SS`.
 const TEXT_BYTES: usize = 19;
@@ -106,6 +112,44 @@ impl WallTime {
         self.to_string()
     }
 
+    /// The calendar day of this wall time.
+    #[must_use]
+    pub const fn date(&self) -> Date {
+        Date::from_fields(self.year, self.month, self.day)
+    }
+
+    /// Seconds since 1970-01-01T00:00:00 read as a wall clock: no zone, no leap second, a day is exactly 86400 seconds
+    /// (negative before 1970).
+    #[must_use]
+    pub fn to_seconds(&self) -> i64 {
+        days_from_civil(self.year, self.month, self.day) * 86_400
+            + i64::from(self.hour) * 3600
+            + i64::from(self.minute) * 60
+            + i64::from(self.second)
+    }
+
+    /// The wall time `seconds` seconds after 1970-01-01T00:00:00 (negative: before it).
+    ///
+    /// # Errors
+    /// [`TimeProblem::OutOfRange`] when the value lies outside the years 0 to 9999, below -62167219200 or above
+    /// 253402300799.
+    pub fn from_seconds(seconds: i64) -> Result<Self, TimeProblem> {
+        if !(FIRST_SECOND..=LAST_SECOND).contains(&seconds) {
+            return Err(TimeProblem::OutOfRange);
+        }
+        let (year, month, day) = civil_from_days(seconds.div_euclid(86_400));
+        let in_day = seconds.rem_euclid(86_400);
+        let part = |value: i64| u8::try_from(value).map_err(|_| TimeProblem::OutOfRange);
+        Self::new(
+            year,
+            month,
+            day,
+            part(in_day / 3600)?,
+            part(in_day % 3600 / 60)?,
+            part(in_day % 60)?,
+        )
+    }
+
     /// The year, 0 to 9999.
     #[must_use]
     pub const fn year(&self) -> u16 {
@@ -150,20 +194,5 @@ impl fmt::Display for WallTime {
             "{:04}-{:02}-{:02}T{:02}:{:02}:{:02}",
             self.year, self.month, self.day, self.hour, self.minute, self.second
         )
-    }
-}
-
-/// Whether a year is a leap year of the proleptic Gregorian calendar.
-fn is_leap(year: u16) -> bool {
-    year.is_multiple_of(4) && (!year.is_multiple_of(100) || year.is_multiple_of(400))
-}
-
-/// The number of days of a month (1 to 12) in a year.
-fn days_in_month(year: u16, month: u8) -> u8 {
-    match month {
-        2 if is_leap(year) => 29,
-        2 => 28,
-        4 | 6 | 9 | 11 => 30,
-        _ => 31,
     }
 }
