@@ -113,3 +113,19 @@ fn with_param_adds_unchanged() {
         ("b".to_owned(), Param::Text("t".to_owned()))
     );
 }
+
+/// CD-8: a text parameter or a key with control characters never writes a second line or an escape sequence into a log: the
+/// control characters appear as their escapes, and ordinary text (accents, other scripts) is unchanged.
+#[test]
+fn display_escapes_control_characters() {
+    let code = Coded::new(Demo::TooMuch)
+        .with_text("rule", "a\nFAKE-LINE\r\u{1b}[31m\0")
+        .with_text("k\ney", "größe-日本")
+        .erase();
+    let shown = code.to_string();
+    assert!(!shown.chars().any(char::is_control), "{shown:?}");
+    assert_eq!(
+        shown,
+        "demo-error-too-much (rule=a\\nFAKE-LINE\\r\\u{1b}[31m\\u{0}, k\\ney=größe-日本)"
+    );
+}

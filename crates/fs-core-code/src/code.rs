@@ -120,14 +120,29 @@ impl Code {
 }
 
 /// A technical text for logs only (`conformance-error-duplicate-rule (rule=a.b)`); a window must not show it.
+/// Writes `text` with every control character as its escape (`\n`, `\u{1b}`), so a parameter that came from outside can never
+/// start a second line of a log or move the cursor of a terminal. Other characters (accents, other scripts) pass unchanged.
+fn write_clean(f: &mut fmt::Formatter<'_>, text: &str) -> fmt::Result {
+    for c in text.chars() {
+        if c.is_control() {
+            write!(f, "{}", c.escape_default())?;
+        } else {
+            write!(f, "{c}")?;
+        }
+    }
+    Ok(())
+}
+
 impl fmt::Display for Code {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         write!(f, "{}{}", self.prefix, self.name)?;
         for (i, (k, v)) in self.params.iter().enumerate() {
-            let sep = if i == 0 { " (" } else { ", " };
+            f.write_str(if i == 0 { " (" } else { ", " })?;
+            write_clean(f, k)?;
+            f.write_str("=")?;
             match v {
-                Param::Text(t) => write!(f, "{sep}{k}={t}")?,
-                Param::Number(n) => write!(f, "{sep}{k}={n}")?,
+                Param::Text(t) => write_clean(f, t)?,
+                Param::Number(n) => write!(f, "{n}")?,
             }
         }
         if self.params.is_empty() {
