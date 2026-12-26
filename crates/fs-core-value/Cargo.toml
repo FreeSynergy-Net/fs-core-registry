@@ -9,7 +9,7 @@ rust-version.workspace = true
 publish = ["freesynergy"]
 
 [dependencies]
-fs-core-code = { version = "0.1.0", registry = "freesynergy", path = "../fs-core-code" }
+fs-core-code = { version = "0.2.0", registry = "freesynergy", path = "../fs-core-code" }
 # The two foreign crates a value cannot work without: `iri-string` reads an absolute IRI (RFC 3987) for `Reference`, and
 # `unicode-normalization` composes a clean line to NFC for `ChangeOrigin` and `StandardName`.
 iri-string = { version = "0.7.16", default-features = false, features = ["alloc"] }
