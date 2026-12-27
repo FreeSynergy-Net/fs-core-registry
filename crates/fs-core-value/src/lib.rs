@@ -30,6 +30,7 @@ mod context_ref;
 mod count;
 mod digest;
 mod file_ref;
+mod kind_key;
 mod media_type;
 mod names;
 mod object_id;
@@ -56,6 +57,7 @@ pub use context_ref::{
 pub use count::Count;
 pub use digest::{DIGEST_LEN, Digest};
 pub use file_ref::FileRef;
+pub use kind_key::{KIND_KEY_MAX, KindKey};
 pub use media_type::MediaType;
 pub use names::{
     COMMAND_WORD_MAX, CheckedName, CommandWord, INPUT_NAME_MAX, InputName, KEBAB_WORD_MAX,
