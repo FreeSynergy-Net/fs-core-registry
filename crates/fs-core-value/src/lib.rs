@@ -31,12 +31,14 @@ mod count;
 mod digest;
 mod file_ref;
 mod kind_key;
+mod line;
 mod media_type;
 mod names;
 mod object_id;
 mod outcome;
 mod party;
 mod problem;
+mod prose;
 mod reference;
 mod revision;
 #[cfg(feature = "serde")]
@@ -58,6 +60,7 @@ pub use count::Count;
 pub use digest::{DIGEST_LEN, Digest};
 pub use file_ref::FileRef;
 pub use kind_key::{KIND_KEY_MAX, KindKey};
+pub use line::{LINE_MAX_CHARS, Line};
 pub use media_type::MediaType;
 pub use names::{
     COMMAND_WORD_MAX, CheckedName, CommandWord, INPUT_NAME_MAX, InputName, KEBAB_WORD_MAX,
@@ -70,6 +73,7 @@ pub use object_id::ObjectId;
 pub use outcome::{OUTCOME_LIMITS, Outcome, OutcomeBytesError, OutcomeLimits, Pending, Reason};
 pub use party::{PARTY_KIND_WORDS, PartyKind, PersonRef};
 pub use problem::ValueProblem;
+pub use prose::{PROSE_MAX_CHARS, Prose};
 pub use reference::{Reference, URI_MAX};
 pub use revision::Revision;
 pub use standard_name::{STANDARD_NAME_MAX, StandardName};
