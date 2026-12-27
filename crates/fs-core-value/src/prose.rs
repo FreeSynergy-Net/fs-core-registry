@@ -19,6 +19,10 @@ pub struct Prose(String);
 
 impl CheckedName for Prose {
     fn parse(text: &str) -> Result<Self, ValueProblem> {
+        // A character is at most 4 bytes: longer input is refused before anything is copied, replaced or composed.
+        if text.len() > PROSE_MAX_CHARS * 4 {
+            return Err(ValueProblem::TooLong);
+        }
         let unified = text.replace("\r\n", "\n").replace('\r', "\n");
         if unified
             .chars()

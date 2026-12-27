@@ -17,6 +17,10 @@ pub struct Line(String);
 
 impl CheckedName for Line {
     fn parse(text: &str) -> Result<Self, ValueProblem> {
+        // A character is at most 4 bytes: longer input is refused before it is trimmed or composed.
+        if text.len() > LINE_MAX_CHARS * 4 {
+            return Err(ValueProblem::TooLong);
+        }
         one_line(text, LINE_MAX_CHARS).map(Self)
     }
 
