@@ -129,3 +129,49 @@ fn a_digest_refuses_a_wrong_length_or_character_and_differs_in_any_byte() {
         );
     }
 }
+
+#[test]
+fn a_package_name_that_ends_like_a_package_file_is_refused_in_any_case() {
+    for ending in [
+        ".rpm",
+        ".deb",
+        ".tar.gz",
+        ".tgz",
+        ".tar.zst",
+        ".tar.xz",
+        ".apk",
+        ".msi",
+        ".appimage",
+        ".flatpak",
+    ] {
+        for text in [
+            format!("x{ending}"),
+            format!("pkg-1.0{}", ending.to_uppercase()),
+        ] {
+            assert_eq!(
+                PackageName::parse(&text),
+                Err(ValueProblem::NotInList),
+                "{text}"
+            );
+        }
+    }
+    assert!(PackageName::parse("rpm").is_ok() && PackageName::parse("libdeb2.1").is_ok());
+}
+
+#[test]
+fn a_package_name_is_never_trimmed_and_refuses_a_path_or_an_option() {
+    for padded in [" a", "a ", "a\t", "\na"] {
+        assert_eq!(
+            PackageName::parse(padded),
+            Err(ValueProblem::Character),
+            "{padded:?}"
+        );
+    }
+    for bad in ["../x", "/tmp/x", "dir/x", "--root=x", "-y", ".hidden"] {
+        assert_eq!(
+            PackageName::parse(bad),
+            Err(ValueProblem::Character),
+            "{bad}"
+        );
+    }
+}
