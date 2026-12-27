@@ -25,6 +25,9 @@ pub enum PreReleaseId<'a> {
     Word(&'a str),
 }
 
+/// The FreeSynergy package version (not the native version of a system package: a `~` pre-release or an epoch of an rpm or
+/// deb stays a system version of the package tool).
+///
 /// `major.minor.patch` with an optional pre-release (`1.2.3-rc.2`), the precedence of `SemVer` 2.0.0: a pre-release is older than
 /// the release it precedes; build metadata (`+...`) is refused, a version names one build of nothing else. No leading zeros in a
 /// number.
