@@ -3,8 +3,8 @@
 //! Pattern: Conformance rows.
 
 use fs_core_value::{
-    CheckedName, DIGEST_LEN, Digest, PACKAGE_NAME_MAX, PackageName, VERSION_MAX, ValueProblem,
-    Version,
+    CheckedName, DIGEST_LEN, Digest, PACKAGE_NAME_MAX, PackageName, PreReleaseId, VERSION_MAX,
+    ValueProblem, Version,
 };
 
 #[test]
@@ -174,4 +174,18 @@ fn a_package_name_is_never_trimmed_and_refuses_a_path_or_an_option() {
             "{bad}"
         );
     }
+}
+
+#[test]
+fn the_pre_release_identifiers_are_read_without_the_text() {
+    let version = Version::parse("1.2.3-rc.2.x-y").unwrap();
+    assert_eq!(
+        version.pre_release().collect::<Vec<_>>(),
+        [
+            PreReleaseId::Word("rc"),
+            PreReleaseId::Number(2),
+            PreReleaseId::Word("x-y")
+        ]
+    );
+    assert_eq!(Version::new(1, 0, 0).pre_release().count(), 0);
 }

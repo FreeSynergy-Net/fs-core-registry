@@ -16,6 +16,15 @@ enum Identifier {
     Word(String),
 }
 
+/// One identifier of a pre-release as read: a number or a word (`rc`, `beta-2`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum PreReleaseId<'a> {
+    /// A whole number (no leading zero).
+    Number(u64),
+    /// Any other identifier, as written.
+    Word(&'a str),
+}
+
 /// `major.minor.patch` with an optional pre-release (`1.2.3-rc.2`), the precedence of `SemVer` 2.0.0: a pre-release is older than
 /// the release it precedes; build metadata (`+...`) is refused, a version names one build of nothing else. No leading zeros in a
 /// number.
@@ -101,6 +110,14 @@ impl Version {
     #[must_use]
     pub const fn core(&self) -> (u64, u64, u64) {
         self.core
+    }
+
+    /// The identifiers of the pre-release in order (`rc.2` gives `Word("rc")`, `Number(2)`); empty for a release.
+    pub fn pre_release(&self) -> impl Iterator<Item = PreReleaseId<'_>> {
+        self.pre.iter().map(|one| match one {
+            Identifier::Number(n) => PreReleaseId::Number(*n),
+            Identifier::Word(w) => PreReleaseId::Word(w),
+        })
     }
 
     /// Whether this is a pre-release.

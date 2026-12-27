@@ -63,7 +63,8 @@ pub use names::{
     COMMAND_WORD_MAX, CheckedName, CommandWord, INPUT_NAME_MAX, InputName, KEBAB_WORD_MAX,
     KIND_NAME_MAX, KindName, MODULE_NAME_MAX, ModuleName, OBJECT_NAME_MAX,
     OBJECT_NAME_SEGMENTS_MAX, ObjectName, PACKAGE_NAME_MAX, PROFILE_NAME_MAX, PROGRAM_NAME_MAX,
-    PackageName, ProfileName, ProgramName, STEP_NAME_MAX, StepName, check_kebab,
+    PROVIDER_NAME_MAX, PackageName, ProfileName, ProgramName, ProviderName, STEP_NAME_MAX,
+    StepName, check_kebab,
 };
 pub use object_id::ObjectId;
 pub use outcome::{OUTCOME_LIMITS, Outcome, OutcomeBytesError, OutcomeLimits, Pending, Reason};
@@ -73,5 +74,5 @@ pub use reference::{Reference, URI_MAX};
 pub use revision::Revision;
 pub use standard_name::{STANDARD_NAME_MAX, StandardName};
 pub use value_kind_name::{VALUE_KIND_NAME_MAX, ValueKindName};
-pub use version::{VERSION_MAX, Version};
+pub use version::{PreReleaseId, VERSION_MAX, Version};
 pub use written::{Canonical, Written};

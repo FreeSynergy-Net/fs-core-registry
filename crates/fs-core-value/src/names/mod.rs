@@ -15,6 +15,7 @@ mod object_name;
 mod package_name;
 mod profile_name;
 mod program_name;
+mod provider_name;
 mod step_name;
 
 pub use checked::CheckedName;
@@ -27,4 +28,5 @@ pub use object_name::{OBJECT_NAME_MAX, OBJECT_NAME_SEGMENTS_MAX, ObjectName};
 pub use package_name::{PACKAGE_NAME_MAX, PackageName};
 pub use profile_name::{PROFILE_NAME_MAX, ProfileName};
 pub use program_name::{PROGRAM_NAME_MAX, ProgramName};
+pub use provider_name::{PROVIDER_NAME_MAX, ProviderName};
 pub use step_name::{STEP_NAME_MAX, StepName};
