@@ -28,6 +28,7 @@ mod basic_value;
 mod change_origin;
 mod context_ref;
 mod count;
+mod digest;
 mod file_ref;
 mod media_type;
 mod names;
@@ -42,6 +43,7 @@ mod serde_impls;
 mod standard_name;
 mod text_line;
 mod value_kind_name;
+mod version;
 mod written;
 
 pub use activity::ActivityKind;
@@ -52,13 +54,14 @@ pub use context_ref::{
     CONTEXT_REF_LIMITS, ContextRef, ContextRefBytesError, ContextRefLimits, FieldPath,
 };
 pub use count::Count;
+pub use digest::{DIGEST_LEN, Digest};
 pub use file_ref::FileRef;
 pub use media_type::MediaType;
 pub use names::{
     COMMAND_WORD_MAX, CheckedName, CommandWord, INPUT_NAME_MAX, InputName, KEBAB_WORD_MAX,
     KIND_NAME_MAX, KindName, MODULE_NAME_MAX, ModuleName, OBJECT_NAME_MAX,
-    OBJECT_NAME_SEGMENTS_MAX, ObjectName, PROFILE_NAME_MAX, PROGRAM_NAME_MAX, ProfileName,
-    ProgramName, STEP_NAME_MAX, StepName, check_kebab,
+    OBJECT_NAME_SEGMENTS_MAX, ObjectName, PACKAGE_NAME_MAX, PROFILE_NAME_MAX, PROGRAM_NAME_MAX,
+    PackageName, ProfileName, ProgramName, STEP_NAME_MAX, StepName, check_kebab,
 };
 pub use object_id::ObjectId;
 pub use outcome::{OUTCOME_LIMITS, Outcome, OutcomeBytesError, OutcomeLimits, Pending, Reason};
@@ -68,4 +71,5 @@ pub use reference::{Reference, URI_MAX};
 pub use revision::Revision;
 pub use standard_name::{STANDARD_NAME_MAX, StandardName};
 pub use value_kind_name::{VALUE_KIND_NAME_MAX, ValueKindName};
+pub use version::{VERSION_MAX, Version};
 pub use written::{Canonical, Written};
