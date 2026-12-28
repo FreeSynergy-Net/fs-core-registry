@@ -2,7 +2,7 @@
 
 Version = tag.
 
-## Unreleased
+## 0.4.0
 
 - `fs-core-command` (additive): the two parameter names with which a command starts a workflow, as typed words on `ParamName` and defined once: `ParamName::subject()`, `is_subject()`, `ParamName::input(name)` (`input-<name>`) and `input_name()` (`input-title` gives `title`); no reader builds or strips the prefix by hand. Rows AN-1 to AN-4.
 - `fs-core-value` (additive, new public types): `Line` (one line of plain text: trimmed, NFC, 1 to 4096 characters, no control, line-separator or direction character) and `Prose` (several lines: line ends `\n`, trailing blanks of a line and blank lines at both ends dropped, NFC, 1 to 65536 characters, no control character except `\n` and a tab): the values of the basic kinds `line` and `prose`; the text in several languages (`Translated`) is a different value of the text module and holds these. No new `ValueProblem` word.
