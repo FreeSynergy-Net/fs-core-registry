@@ -23,7 +23,7 @@ pub enum OsFamily {
 
 impl OsFamily {
     /// Every family, in the order of the words.
-    pub const ALL: [Self; 3] = [Self::Linux, Self::Windows, Self::Apple];
+    pub const ALL: &'static [Self] = &[Self::Linux, Self::Windows, Self::Apple];
 
     /// The family written as `text`: exactly the lower-case word, nothing else (no case fold, no spaces).
     ///
@@ -31,7 +31,8 @@ impl OsFamily {
     /// `NotInList` for any other text.
     pub fn parse(text: &str) -> Result<Self, ValueProblem> {
         Self::ALL
-            .into_iter()
+            .iter()
+            .copied()
             .find(|family| family.name() == text)
             .ok_or(ValueProblem::NotInList)
     }

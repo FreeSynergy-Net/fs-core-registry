@@ -7,7 +7,7 @@ use fs_core_value::{OsFamily, ValueProblem};
 /// OF-1: every family reads back from its word and writes the same word.
 #[test]
 fn every_family_round_trips() {
-    for family in OsFamily::ALL {
+    for family in OsFamily::ALL.iter().copied() {
         assert_eq!(OsFamily::parse(family.name()), Ok(family));
         assert_eq!(family.to_string(), family.name());
         assert_eq!(family.name().parse::<OsFamily>(), Ok(family));
