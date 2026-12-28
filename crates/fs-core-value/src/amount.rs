@@ -71,6 +71,21 @@ impl Amount {
         })
     }
 
+    /// The amount `mantissa` times ten to the minus `scale`, for a reader that computed the digits (a converter): the same bounds as
+    /// [`Amount::parse`], and a mantissa of 0 is written without a sign.
+    ///
+    /// # Errors
+    /// `TooLong` for more than [`AMOUNT_DIGITS_MAX`] digits, `OutOfRange` for a scale over [`AMOUNT_SCALE_MAX`].
+    pub fn from_parts(mantissa: i64, scale: u8) -> Result<Self, ValueProblem> {
+        if scale > AMOUNT_SCALE_MAX {
+            return Err(ValueProblem::OutOfRange);
+        }
+        if mantissa.unsigned_abs() >= 10_u64.pow(18) {
+            return Err(ValueProblem::TooLong);
+        }
+        Ok(Self { mantissa, scale })
+    }
+
     /// The digits as one integer (`1.50` gives 150).
     #[must_use]
     pub const fn mantissa(&self) -> i64 {

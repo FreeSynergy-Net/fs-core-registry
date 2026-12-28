@@ -125,3 +125,21 @@ fn a_quantity_equals_by_number_and_the_same_unit_and_never_converts() {
         Quantity::parse("0.5 KGM").unwrap()
     );
 }
+
+#[test]
+fn an_amount_made_from_parts_keeps_the_bounds() {
+    assert_eq!(Amount::from_parts(150, 2).unwrap().to_string(), "1.50");
+    assert_eq!(Amount::from_parts(-5, 1).unwrap().to_string(), "-0.5");
+    assert_eq!(Amount::from_parts(0, 3).unwrap().to_string(), "0.000");
+    assert_eq!(Amount::from_parts(1, 13), Err(ValueProblem::OutOfRange));
+    assert_eq!(
+        Amount::from_parts(1_000_000_000_000_000_000, 0),
+        Err(ValueProblem::TooLong)
+    );
+    assert_eq!(
+        Amount::from_parts(999_999_999_999_999_999, 0)
+            .unwrap()
+            .mantissa(),
+        999_999_999_999_999_999
+    );
+}
