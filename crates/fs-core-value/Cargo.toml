@@ -1,6 +1,6 @@
 [package]
 name = "fs-core-value"
-description = "The pure values of the core: checked names, object id, reference, revision, media type, person reference, change origin, file reference, basic type and value kind name, with ValueProblem as stable codes. No wire, no clock, no storage"
+description = "The pure values of the core: checked names, object id, reference, revision, media type, amount, unit code and quantity, person reference, change origin, file reference, basic type and value kind name, with ValueProblem as stable codes. No wire, no clock, no storage"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

@@ -9,6 +9,7 @@ mod change_origin;
 mod context_ref;
 mod file_ref;
 mod helpers;
+mod measures;
 mod media_type;
 mod object_id;
 mod outcome;
