@@ -2,6 +2,10 @@
 
 Version = tag.
 
+## Unreleased
+
+- `fs-core-command`: the `Debug` of `AnswerValue` shows its kind and the length of its text, never the text (an output can be a person's words; a log or a failed test must not print it). Row AA-6. Prepared with the help of an AI assistant (Claude).
+
 ## 0.4.0
 
 - `fs-core-command` (additive): the two parameter names with which a command starts a workflow, as typed words on `ParamName` and defined once: `ParamName::subject()`, `is_subject()`, `ParamName::input(name)` (`input-<name>`) and `input_name()` (`input-title` gives `title`); no reader builds or strips the prefix by hand. Rows AN-1 to AN-4.

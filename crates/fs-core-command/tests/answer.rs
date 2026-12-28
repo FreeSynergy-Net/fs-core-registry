@@ -158,3 +158,15 @@ fn aa_5_an_output_is_bounded_and_never_of_the_unknown_kind() {
         answer
     );
 }
+
+/// AA-6: the `Debug` of an output shows its kind and length and never its text (also inside an answer that holds it).
+#[test]
+fn aa6_the_debug_of_an_output_never_shows_the_text() {
+    let value = AnswerValue::new(BasicType::Choice, "private words").unwrap();
+    let shown = format!("{value:?}");
+    assert!(shown.contains("Choice") && shown.contains("13"), "{shown}");
+    assert!(!shown.contains("private"), "{shown}");
+    let answer = CommandAnswer::Output(value);
+    let shown = format!("{answer:?}");
+    assert!(!shown.contains("private"), "{shown}");
+}

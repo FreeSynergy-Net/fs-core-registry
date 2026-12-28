@@ -13,7 +13,7 @@ use crate::CommandError;
 pub const MAX_OUTPUT_TEXT: usize = 1024;
 
 /// One output value: the kind and the text, unchecked beyond its bounds.
-#[derive(Clone, Debug, PartialEq, Eq, Hash)]
+#[derive(Clone, PartialEq, Eq, Hash)]
 pub struct AnswerValue {
     kind: BasicType,
     text: Written,
@@ -56,5 +56,15 @@ impl AnswerValue {
     #[must_use]
     pub fn text(&self) -> &str {
         self.text.as_str()
+    }
+}
+
+/// An output can be a person's text (a name, an address): a log or a test failure shows its kind and its length, never the text.
+impl std::fmt::Debug for AnswerValue {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("AnswerValue")
+            .field("kind", &self.kind)
+            .field("len", &self.text.as_str().len())
+            .finish_non_exhaustive()
     }
 }
