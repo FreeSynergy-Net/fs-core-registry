@@ -24,7 +24,20 @@ fn the_words_are_linux_windows_apple() {
 /// OF-3: only the exact lower-case word reads: no case fold, no spaces, no empty text, no other platform.
 #[test]
 fn only_the_exact_word_reads() {
-    for text in ["", "Linux", "LINUX", " linux", "linux ", "macos", "web", "windows\n"] {
-        assert_eq!(OsFamily::parse(text), Err(ValueProblem::NotInList), "{text:?}");
+    for text in [
+        "",
+        "Linux",
+        "LINUX",
+        " linux",
+        "linux ",
+        "macos",
+        "web",
+        "windows\n",
+    ] {
+        assert_eq!(
+            OsFamily::parse(text),
+            Err(ValueProblem::NotInList),
+            "{text:?}"
+        );
     }
 }
