@@ -2,6 +2,10 @@
 
 Version = tag.
 
+## Unreleased
+
+- `fs-core-value` (additive, a new public type): `OsFamily` (`Linux`, `Windows`, `Apple`; `#[non_exhaustive]`), the one owner of the three family words: `parse` reads exactly `linux`, `windows` or `apple` (anything else is `NotInList`), `name()` and `Display` write the word back, `FromStr`, `ALL`. The formats of paths and shortcuts and the key files of the door take the family from here. Rows OF-1 to OF-3.
+
 ## 0.4.0
 
 - `fs-core-command` (additive): the two parameter names with which a command starts a workflow, as typed words on `ParamName` and defined once: `ParamName::subject()`, `is_subject()`, `ParamName::input(name)` (`input-<name>`) and `input_name()` (`input-title` gives `title`); no reader builds or strips the prefix by hand. Rows AN-1 to AN-4.

@@ -37,6 +37,7 @@ mod names;
 mod object_id;
 mod outcome;
 mod party;
+mod os_family;
 mod problem;
 mod prose;
 mod reference;
@@ -62,6 +63,7 @@ pub use file_ref::FileRef;
 pub use kind_key::{KIND_KEY_MAX, KindKey};
 pub use line::{LINE_MAX_CHARS, Line};
 pub use media_type::MediaType;
+pub use os_family::OsFamily;
 pub use names::{
     COMMAND_WORD_MAX, CheckedName, CommandWord, INPUT_NAME_MAX, InputName, KEBAB_WORD_MAX,
     KIND_NAME_MAX, KindName, MODULE_NAME_MAX, ModuleName, OBJECT_NAME_MAX,
