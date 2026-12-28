@@ -12,6 +12,15 @@ use crate::ValueProblem;
 
 /// The most digits (before and after the point together) an amount holds.
 pub const AMOUNT_DIGITS_MAX: usize = 18;
+/// Ten to the power of [`AMOUNT_DIGITS_MAX`]: a mantissa is below it.
+const MANTISSA_LIMIT: u64 = {
+    let (mut limit, mut digit) = (1_u64, 0);
+    while digit < AMOUNT_DIGITS_MAX {
+        limit *= 10;
+        digit += 1;
+    }
+    limit
+};
 /// The most digits after the point.
 pub const AMOUNT_SCALE_MAX: u8 = 12;
 
@@ -80,7 +89,7 @@ impl Amount {
         if scale > AMOUNT_SCALE_MAX {
             return Err(ValueProblem::OutOfRange);
         }
-        if mantissa.unsigned_abs() >= 10_u64.pow(18) {
+        if mantissa.unsigned_abs() >= MANTISSA_LIMIT {
             return Err(ValueProblem::TooLong);
         }
         Ok(Self { mantissa, scale })
