@@ -11,6 +11,7 @@
 //! * Activity words: [`ActivityKind`], the closed list of the `ActivityStreams` 2.0 activity types of the command catalog.
 //! * Kinds of value: [`BasicType`] with the trait [`BasicValue`], and the names [`ValueKindName`] and [`StandardName`]
 //!   with [`Count`], [`Written`] and [`Canonical`].
+//! * Measures: [`Amount`] (an exact bounded decimal), [`UnitRef`] (a UN/ECE Rec 20 unit code, shape only) and [`Quantity`] (both).
 //! * Refusals: [`ValueProblem`], a stable code per reason (`ErrorCode` of `fs-core-code`).
 //!
 //! No wire form, no clock, no storage. The optional feature `serde` (off by default) adds hand-written `Serialize` and
@@ -23,6 +24,7 @@
 #![warn(clippy::pedantic)]
 
 mod activity;
+mod amount;
 mod basic_type;
 mod basic_value;
 mod change_origin;
@@ -40,17 +42,20 @@ mod outcome;
 mod party;
 mod problem;
 mod prose;
+mod quantity;
 mod reference;
 mod revision;
 #[cfg(feature = "serde")]
 mod serde_impls;
 mod standard_name;
 mod text_line;
+mod unit_ref;
 mod value_kind_name;
 mod version;
 mod written;
 
 pub use activity::ActivityKind;
+pub use amount::{AMOUNT_DIGITS_MAX, AMOUNT_SCALE_MAX, Amount};
 pub use basic_type::BasicType;
 pub use basic_value::BasicValue;
 pub use change_origin::ChangeOrigin;
@@ -76,9 +81,11 @@ pub use outcome::{OUTCOME_LIMITS, Outcome, OutcomeBytesError, OutcomeLimits, Pen
 pub use party::{PARTY_KIND_WORDS, PartyKind, PersonRef};
 pub use problem::ValueProblem;
 pub use prose::{PROSE_MAX_CHARS, Prose};
+pub use quantity::Quantity;
 pub use reference::{Reference, URI_MAX};
 pub use revision::Revision;
 pub use standard_name::{STANDARD_NAME_MAX, StandardName};
+pub use unit_ref::{UNIT_REF_MAX, UNIT_REF_MIN, UnitRef};
 pub use value_kind_name::{VALUE_KIND_NAME_MAX, ValueKindName};
 pub use version::{PreReleaseId, VERSION_MAX, Version};
 pub use written::{Canonical, Written};
