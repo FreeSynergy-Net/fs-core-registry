@@ -11,6 +11,6 @@ debug = false
 strip = "symbols"
 lto = "thin"
 
-# The registry of our crates (fs-release docs/crate-index.md): fs-conformance names registry = "freesynergy" for fs-types.
+# The registry of our crates: the sparse index in the folder crates/ of the Repository repo (Repository docs/en/crates-registry.md). The release publishes to the registry named here.
 [registries.freesynergy]
-index = "https://github.com/FreeSynergy-Net/fs-crates"
+index = "sparse+https://raw.githubusercontent.com/FreeSynergy-Net/Repository/main/crates/"
