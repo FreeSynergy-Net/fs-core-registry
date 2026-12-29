@@ -9,4 +9,4 @@ rust-version.workspace = true
 publish = ["freesynergy"]
 
 [dependencies]
-fs-core-characters = { version = "0.4.0", registry = "freesynergy", path = "../fs-core-characters" }
+fs-core-characters = { version = "0.5.0", registry = "freesynergy", path = "../fs-core-characters" }
