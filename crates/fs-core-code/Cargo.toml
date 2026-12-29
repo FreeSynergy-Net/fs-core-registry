@@ -1,6 +1,6 @@
 [package]
 name = "fs-core-code"
-description = "What went wrong, as a stable code with typed parameters (Coded, ErrorCode, Param, Code, message_key): never a sentence. Layer 0, no dependency"
+description = "What went wrong, as a stable code with typed parameters (Coded, ErrorCode, Param, Code, message_key): never a sentence. Layer 0, one dependency: the list of format characters"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -9,3 +9,4 @@ rust-version.workspace = true
 publish = ["freesynergy"]
 
 [dependencies]
+fs-core-characters = { version = "0.4.0", registry = "freesynergy", path = "../fs-core-characters" }

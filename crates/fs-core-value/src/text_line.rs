@@ -5,14 +5,22 @@
 
 use unicode_normalization::UnicodeNormalization;
 
+use fs_core_characters::{is_bidi_control, is_format_character};
+
 use crate::ValueProblem;
 
-/// A character no text of ours holds: a control character, a line or paragraph separator (U+2028, U+2029), or a
-/// bidirectional override or isolate (U+202A to U+202E, U+2066 to U+2069), which can make a text read differently from
-/// what it is.
+/// A character no person text of ours holds: a control character, a line or paragraph separator (U+2028, U+2029), or a bidirectional
+/// control (the embeddings and overrides U+202A to U+202E, the isolates U+2066 to U+2069), which can make a text read differently from
+/// what it is. The other format characters stay writable: the joiners U+200C and U+200D, emoji and flag sequences, the marks U+200E and
+/// U+200F, U+200B, the soft hyphen, the Arabic number signs. The set is [`is_bidi_control`] of `fs-core-characters`, never a copy.
 pub(crate) fn bad_char(c: char) -> bool {
-    c.is_control()
-        || matches!(c, '\u{2028}' | '\u{2029}' | '\u{202A}'..='\u{202E}' | '\u{2066}'..='\u{2069}')
+    c.is_control() || matches!(c, '\u{2028}' | '\u{2029}') || is_bidi_control(c)
+}
+
+/// A character no standard name holds: everything [`bad_char`] refuses, and every other Unicode format character (category `Cf`, the
+/// one list [`is_format_character`] of `fs-core-characters`): a name is compared and shown in many places, so it is kept plain.
+pub(crate) fn bad_name_char(c: char) -> bool {
+    bad_char(c) || is_format_character(c)
 }
 
 /// Trims, composes to NFC, refuses bad characters and over-long text (`max_chars` counts characters).

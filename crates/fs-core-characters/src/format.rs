@@ -1,7 +1,4 @@
-//! The ONE complete list of the Unicode format characters (general category `Cf`), as of Unicode 16.
-//!
-//! The standard library has no category table, so the list is written out here once. Every crate of ours that must refuse invisible
-//! characters asks [`is_format_character`] instead of keeping a shorter list of its own. No dependency.
+//! The ranges of the Unicode format characters and the test of one character.
 //!
 //! Pattern: Guard.
 

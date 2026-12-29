@@ -2,7 +2,7 @@
 //!
 //! Pattern: Value Object under a Layer Supertype ([`CheckedName`]).
 
-use crate::text_line::bad_char;
+use crate::text_line::bad_name_char;
 use crate::{CheckedName, ValueProblem};
 
 /// The longest name of a standard, in bytes.
@@ -23,7 +23,7 @@ impl CheckedName for StandardName {
         if text.len() > STANDARD_NAME_MAX {
             return Err(ValueProblem::TooLong);
         }
-        if text.chars().any(bad_char) {
+        if text.chars().any(bad_name_char) {
             return Err(ValueProblem::Character);
         }
         Ok(Self {

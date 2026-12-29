@@ -3,7 +3,7 @@
 //!
 //! Pattern: Conformance rows.
 
-use fs_core_value::{FORMAT_RANGES, is_format_character};
+use fs_core_characters::{FORMAT_RANGES, is_bidi_control, is_format_character};
 
 /// The expected list, written out again here on purpose: the rows must not test the list against itself.
 const EXPECTED: [(u32, u32); 21] = [
@@ -104,5 +104,39 @@ fn the_bidirectional_controls_and_the_zero_width_marks_are_found() {
         '\u{E0041}',
     ] {
         assert!(is_format_character(c), "{c:?}");
+    }
+}
+
+#[test]
+fn the_bidirectional_controls_are_the_nine_embeddings_overrides_and_isolates_and_all_are_format_characters()
+ {
+    let bidi: Vec<u32> = (0x202A..=0x202E).chain(0x2066..=0x2069).collect();
+    assert_eq!(bidi.len(), 9);
+    for code in &bidi {
+        let c = char::from_u32(*code).expect("a scalar value");
+        assert!(is_bidi_control(c), "{code:#X}");
+        assert!(is_format_character(c), "{code:#X} is also Cf");
+    }
+    for edge in [0x2029, 0x202F, 0x2065, 0x206A] {
+        assert!(!is_bidi_control(char::from_u32(edge).unwrap()), "{edge:#X}");
+    }
+}
+
+#[test]
+fn the_marks_the_joiners_and_other_format_characters_are_not_bidirectional_controls() {
+    for c in [
+        '\u{200B}',
+        '\u{200C}',
+        '\u{200D}',
+        '\u{200E}',
+        '\u{200F}',
+        '\u{AD}',
+        '\u{FEFF}',
+        '\u{600}',
+        '\u{E0067}',
+        '\u{E007F}',
+        'a',
+    ] {
+        assert!(!is_bidi_control(c), "{c:?}");
     }
 }

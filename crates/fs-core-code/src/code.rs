@@ -4,6 +4,8 @@
 
 use std::fmt;
 
+use fs_core_characters::is_format_character;
+
 /// A typed parameter: text or number. The program words it in its MessageFormat 2 files.
 #[non_exhaustive]
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -119,16 +121,10 @@ impl Code {
     }
 }
 
-/// True for the Unicode format characters that change how text is drawn without being drawn themselves (zero-width, bidi
-/// controls, the byte order mark, the soft hyphen, the tag characters): they can hide or reorder what a log line says. This is a
-/// list of the format characters of the category Cf known when it was written, not the whole category.
+/// True for the characters that change how text is drawn without being drawn themselves: every Unicode format character (category
+/// `Cf`, by the one list of `fs-core-characters`) and the line and paragraph separators. They can hide or reorder what a log line says.
 fn is_format(c: char) -> bool {
-    matches!(c,
-        '\u{ad}' | '\u{61c}' | '\u{2028}' | '\u{2029}' | '\u{180e}' | '\u{200b}'..='\u{200f}' | '\u{202a}'..='\u{202e}'
-        | '\u{2060}'..='\u{2064}' | '\u{2066}'..='\u{206f}' | '\u{feff}' | '\u{fff9}'..='\u{fffb}'
-        | '\u{600}'..='\u{605}' | '\u{6dd}' | '\u{70f}' | '\u{8e2}' | '\u{110bd}' | '\u{110cd}'
-        | '\u{1d173}'..='\u{1d17a}' | '\u{e0001}' | '\u{e0020}'..='\u{e007f}'
-    )
+    matches!(c, '\u{2028}' | '\u{2029}') || is_format_character(c)
 }
 
 /// Writes `text` so it cannot change the shape of the log line: control and format characters, the backslash and the double

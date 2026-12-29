@@ -1,0 +1,11 @@
+[package]
+name = "fs-core-characters"
+description = "The one complete list of the Unicode format characters (category Cf, Unicode 16) and the bidirectional controls: is_format_character, FORMAT_RANGES, is_bidi_control. Layer 0, no dependency"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = ["freesynergy"]
+
+[dependencies]

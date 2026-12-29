@@ -3,8 +3,15 @@
 version = 4
 
 [[package]]
+name = "fs-core-characters"
+version = "0.4.0"
+
+[[package]]
 name = "fs-core-code"
 version = "0.4.0"
+dependencies = [
+ "fs-core-characters",
+]
 
 [[package]]
 name = "fs-core-command"
@@ -25,6 +32,7 @@ version = "0.4.0"
 name = "fs-core-value"
 version = "0.4.0"
 dependencies = [
+ "fs-core-characters",
  "fs-core-code",
  "iri-string",
  "serde",
