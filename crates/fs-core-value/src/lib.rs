@@ -11,6 +11,7 @@
 //! * Activity words: [`ActivityKind`], the closed list of the `ActivityStreams` 2.0 activity types of the command catalog.
 //! * Kinds of value: [`BasicType`] with the trait [`BasicValue`], and the names [`ValueKindName`] and [`StandardName`]
 //!   with [`Count`], [`Written`] and [`Canonical`].
+//! * Characters: [`is_format_character`] and [`FORMAT_RANGES`], the one complete list of the Unicode format characters (`Cf`).
 //! * Refusals: [`ValueProblem`], a stable code per reason (`ErrorCode` of `fs-core-code`).
 //!
 //! No wire form, no clock, no storage. The optional feature `serde` (off by default) adds hand-written `Serialize` and
@@ -26,6 +27,7 @@ mod activity;
 mod basic_type;
 mod basic_value;
 mod change_origin;
+mod characters;
 mod context_ref;
 mod count;
 mod digest;
@@ -53,6 +55,7 @@ pub use activity::ActivityKind;
 pub use basic_type::BasicType;
 pub use basic_value::BasicValue;
 pub use change_origin::ChangeOrigin;
+pub use characters::{FORMAT_RANGES, is_format_character};
 pub use context_ref::{
     CONTEXT_REF_LIMITS, ContextRef, ContextRefBytesError, ContextRefLimits, FieldPath,
 };

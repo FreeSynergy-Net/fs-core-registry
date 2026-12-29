@@ -4,6 +4,7 @@ Version = tag.
 
 ## Unreleased
 
+- `fs-core-value` (additive, new public module items, no dependency): `is_format_character(char) -> bool` and `FORMAT_RANGES`, the one complete list of the Unicode format characters (general category `Cf`, Unicode 16: 21 ranges, 170 code points, ascending, no overlap), so no crate keeps a shorter list of its own. The line and paragraph separators `U+2028`/`U+2029` are not `Cf` and are not in it. Rows: both ends, the middle and both neighbours of every range, every code point, the list against a second written table. The list is copied from the library `fs-lib-package-spec` (`format_char.rs`), which stays untouched. Prepared with the help of an AI assistant (Claude Sonnet 5.5).
 - `fs-core-command`: the `Debug` of `AnswerValue` shows its kind and the length of its text, never the text (an output can be a person's words; a log or a failed test must not print it). Row AA-6. Prepared with the help of an AI assistant (Claude).
 
 ## 0.4.0
