@@ -2,6 +2,10 @@
 
 Version = tag.
 
+## Unreleased
+
+- `fs-core-value`: the checked name `ProgramKindId` (and `PROGRAM_KIND_ID_MAX`, 128): the id of a program kind as a frontend description writes it in `extends` (`net.freesynergy.Tasks`): dotted parts of mixed-case ASCII letters, digits, `-` and `_`, no empty part, the first byte a letter. Not the lower-case `KindKey` of a record kind. Prepared with the help of an AI assistant (Claude Sonnet 5.5).
+
 ## 0.5.0
 
 - Registry: `.cargo/config.toml` names the new sparse index of the Repository for the registry `freesynergy` (the old git index `fs-crates` is frozen). Prepared with the help of an AI assistant (Claude Sonnet 5.5).

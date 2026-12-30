@@ -22,5 +22,4 @@
 - [ ] `fs-core-value`: `ActivityKind` is the closed list of the `ActivityStreams` 2.0 words the catalogs use; a catalog reader parses its `activity` field through it, and the older twin in the kernel types head is not taken (a consumer switches in its own wave, no re-export).
 
 Prepared with the help of an AI assistant (Claude).
-- [ ] 30.12. `fs-core-value`: the checked name `ProgramKindId` (the program kind id of a frontend description in `extends`, e.g. `net.freesynergy.Tasks`): dot-divided parts, mixed-case ASCII letters, digits, `-`, `_`, no empty part, at most 128 bytes, the first byte a letter; a `CheckedName` like `KindKey` (a different thing: lower-case, at most 64), with rows (refusals: empty, too long, empty part, bad character) and the serde forms like the other names. The consumer `GridKey` of `fs-object-grid-layout` takes it and drops its local check (define once). Asked by the owner of that crate; lands with the next release of this workspace.
 

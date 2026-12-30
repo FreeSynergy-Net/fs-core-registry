@@ -65,9 +65,9 @@ pub use media_type::MediaType;
 pub use names::{
     COMMAND_WORD_MAX, CheckedName, CommandWord, INPUT_NAME_MAX, InputName, KEBAB_WORD_MAX,
     KIND_NAME_MAX, KindName, MODULE_NAME_MAX, ModuleName, OBJECT_NAME_MAX,
-    OBJECT_NAME_SEGMENTS_MAX, ObjectName, PACKAGE_NAME_MAX, PROFILE_NAME_MAX, PROGRAM_NAME_MAX,
-    PROVIDER_NAME_MAX, PackageName, ProfileName, ProgramName, ProviderName, STEP_NAME_MAX,
-    StepName, check_kebab,
+    OBJECT_NAME_SEGMENTS_MAX, ObjectName, PACKAGE_NAME_MAX, PROFILE_NAME_MAX, PROGRAM_KIND_ID_MAX,
+    PROGRAM_NAME_MAX, PROVIDER_NAME_MAX, PackageName, ProfileName, ProgramKindId, ProgramName,
+    ProviderName, STEP_NAME_MAX, StepName, check_kebab,
 };
 pub use object_id::ObjectId;
 pub use outcome::{OUTCOME_LIMITS, Outcome, OutcomeBytesError, OutcomeLimits, Pending, Reason};
