@@ -4,33 +4,33 @@ version = 4
 
 [[package]]
 name = "fs-core-characters"
-version = "0.6.0"
+version = "0.7.0"
 
 [[package]]
 name = "fs-core-code"
-version = "0.6.0"
+version = "0.7.0"
 dependencies = [
  "fs-core-characters",
 ]
 
 [[package]]
 name = "fs-core-command"
-version = "0.6.0"
+version = "0.7.0"
 dependencies = [
  "fs-core-value",
 ]
 
 [[package]]
 name = "fs-core-registry"
-version = "0.6.0"
+version = "0.7.0"
 
 [[package]]
 name = "fs-core-time"
-version = "0.6.0"
+version = "0.7.0"
 
 [[package]]
 name = "fs-core-value"
-version = "0.6.0"
+version = "0.7.0"
 dependencies = [
  "fs-core-characters",
  "fs-core-code",

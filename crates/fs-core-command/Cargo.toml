@@ -9,7 +9,7 @@ rust-version.workspace = true
 publish = ["freesynergy"]
 
 [dependencies]
-fs-core-value = { version = "0.6.0", registry = "freesynergy", path = "../fs-core-value" }
+fs-core-value = { version = "0.7.0", registry = "freesynergy", path = "../fs-core-value" }
 
 [lints.rust]
 unsafe_code = "forbid"
