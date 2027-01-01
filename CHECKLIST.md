@@ -22,4 +22,3 @@
 - [ ] `fs-core-value`: `ActivityKind` is the closed list of the `ActivityStreams` 2.0 words the catalogs use; a catalog reader parses its `activity` field through it, and the older twin in the kernel types head is not taken (a consumer switches in its own wave, no re-export).
 
 Prepared with the help of an AI assistant (Claude).
-

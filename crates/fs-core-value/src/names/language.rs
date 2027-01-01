@@ -3,7 +3,7 @@
 //! Pattern: Value Object under a Layer Supertype ([`CheckedName`]) - checked once, then read as written. Only the SHAPE is checked: a
 //! first subtag of 2 to 8 ASCII letters, then subtags of 1 to 8 ASCII letters or digits, all joined by one `-`, at most
 //! [`LANGUAGE_MAX`] bytes. The full grammar of RFC 5646, the case the RFC recommends and the registry of IANA are read by the format
-//! package `fs-object-language-tag`; this name only says "text shaped like a language tag", so a component can hold one without that package.
+//! package `fs-object-language-tag`; the case is kept, so `pt-BR` and `pt-br` are two values: whoever uses a tag as a KEY canonicalises it through that package first. A tag that starts with the private-use singleton (`x-...`) is refused (its first subtag is one letter). This name only says "text shaped like a language tag", so a component can hold one without that package.
 
 use super::CheckedName;
 use crate::ValueProblem;

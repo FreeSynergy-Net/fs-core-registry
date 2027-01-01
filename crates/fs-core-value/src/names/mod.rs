@@ -1,6 +1,6 @@
 //! The checked names of the core, in one place.
 //!
-//! Pattern: Value Object under a Layer Supertype ([`CheckedName`]) - text checked once, then read as written. Eight names are
+//! Pattern: Value Object under a Layer Supertype ([`CheckedName`]) - text checked once, then read as written. Some names are
 //! here: [`KindName`] (the kind of an object), [`CommandWord`], [`ModuleName`] and [`ProfileName`] (kebab words),
 //! [`ProgramName`] (the short name of a program) and [`ObjectName`] (the dotted name of a shared object), and [`InputName`] and [`StepName`] (the kebab names a context reference holds); the kebab rule
 //! is one function, [`check_kebab`].

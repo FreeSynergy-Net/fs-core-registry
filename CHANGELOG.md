@@ -2,7 +2,9 @@
 
 Version = tag.
 
-## Unreleased
+## 0.6.0
+
+Released 01.01.2027.
 
 - `fs-core-value`: the checked name `Language` (and `LANGUAGE_MAX`, 35): the SHAPE of a BCP 47 language tag (`de`, `pt-BR`, `en-u-fw-mon`): the first subtag 2 to 8 ASCII letters, later subtags 1 to 8 ASCII letters or digits joined by `-`, at most 35 bytes, case kept as written; `primary()` (the first subtag) and `english()` (`en`, the fallback). No new dependency; the full RFC 5646 grammar, the recommended case and the IANA registry stay in the format package `fs-object-language-tag`. Asked for by the live-language block of the component crate. Prepared with the help of an AI assistant (Claude Sonnet 5.5).
 - `fs-core-value`: the checked name `ProgramKindId` (and `PROGRAM_KIND_ID_MAX`, 128): the id of a program kind as a frontend description writes it in `extends` (`net.freesynergy.Tasks`): dotted parts of mixed-case ASCII letters, digits, `-` and `_`, no empty part, the first byte a letter. Not the lower-case `KindKey` of a record kind. Prepared with the help of an AI assistant (Claude Sonnet 5.5).
