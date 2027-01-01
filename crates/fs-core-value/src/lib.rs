@@ -64,7 +64,7 @@ pub use line::{LINE_MAX_CHARS, Line};
 pub use media_type::MediaType;
 pub use names::{
     COMMAND_WORD_MAX, CheckedName, CommandWord, INPUT_NAME_MAX, InputName, KEBAB_WORD_MAX,
-    KIND_NAME_MAX, KindName, MODULE_NAME_MAX, ModuleName, OBJECT_NAME_MAX,
+    KIND_NAME_MAX, KindName, LANGUAGE_MAX, Language, MODULE_NAME_MAX, ModuleName, OBJECT_NAME_MAX,
     OBJECT_NAME_SEGMENTS_MAX, ObjectName, PACKAGE_NAME_MAX, PROFILE_NAME_MAX, PROGRAM_KIND_ID_MAX,
     PROGRAM_NAME_MAX, PROVIDER_NAME_MAX, PackageName, ProfileName, ProgramKindId, ProgramName,
     ProviderName, STEP_NAME_MAX, StepName, check_kebab,
