@@ -2,6 +2,10 @@
 
 Version = tag.
 
+## Unreleased
+
+- `fs-core-time`: `Utc::parse` reads back the canonical text `YYYY-MM-DDTHH:MM:SS.mmmZ` and the whole-second text `YYYY-MM-DDTHH:MM:SSZ` (nothing else: no offset, no other fraction, no lower case), with the named refusals of `TimeProblem`, rows UT-5 and UT-6 (round trip over the edges of the year range); and the port `Clock` (`fn now(&self) -> Utc`, `Send + Sync`), rows CK-1 and CK-2. No adapter: the system clock is the job of the clock object of a family (AI-assisted by Claude Sonnet 5.5).
+
 ## 0.6.0
 
 Released 01.01.2027.

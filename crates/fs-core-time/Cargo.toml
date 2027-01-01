@@ -1,6 +1,6 @@
 [package]
 name = "fs-core-time"
-description = "The time facts of the core: Utc (milliseconds since 1970-01-01T00:00:00Z, with its canonical text), BootId, Ticks and the TicksSource port. Layer 0, no dependency"
+description = "The time facts of the core: Utc (milliseconds since 1970-01-01T00:00:00Z, with its canonical text and the parse of it), the Clock port, BootId, Ticks and the TicksSource port. Layer 0, no dependency"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
